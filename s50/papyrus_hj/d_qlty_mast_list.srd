@@ -1,0 +1,90 @@
+$PBExportHeader$d_qlty_mast_list.srd
+release 5;
+datawindow(units=0 timer_interval=0 color=16777215 processing=0 print.documentname="" print.orientation = 0 print.margin.left = 0 print.margin.right = 0 print.margin.top = 0 print.margin.bottom = 250 print.paper.source = 0 print.paper.size = 0 print.prompt=no )
+header(height=357 color="536870912" )
+summary(height=65 color="536870912" )
+footer(height=85 color="536870912" )
+detail(height=77 color="553648127"  height.autosize=yes)
+table(column=(type=char(15) updatewhereclause=yes name=qlty_cd dbname="df_qlty_detl.qlty_cd" )
+ column=(type=char(50) updatewhereclause=yes name=qlty_title dbname="df_qlty_detl.qlty_title" )
+ column=(type=decimal(0) updatewhereclause=yes name=qlty_gsm dbname="df_qlty_detl.qlty_gsm" )
+ column=(type=decimal(3) updatewhereclause=yes name=qlty_ream_wt dbname="df_qlty_detl.qlty_ream_wt" )
+ column=(type=decimal(2) updatewhereclause=yes name=qlty_rate_pmt dbname="df_qlty_detl.qlty_rate_pmt" )
+ column=(type=decimal(2) updatewhereclause=yes name=qlty_special_discount_pmt dbname="df_qlty_detl.qlty_special_discount_pmt" )
+ column=(type=decimal(2) updatewhereclause=yes name=df_qlty_detl_trade_disc_pmt dbname="df_qlty_detl.trade_disc_pmt" )
+ column=(type=decimal(2) updatewhereclause=yes name=qlty_excise_rate dbname="df_qlty_detl.qlty_excise_rate" )
+ column=(type=decimal(3) updatewhereclause=yes name=qlty_excise_cess_rate dbname="df_qlty_detl.qlty_excise_cess_rate" )
+ column=(type=char(15) updatewhereclause=yes name=df_qlty_detl_qlty_mill_code dbname="df_qlty_detl.qlty_mill_code" )
+ column=(type=char(50) updatewhereclause=yes name=df_qlty_detl_qlty_excise_tarriff_heading dbname="df_qlty_detl.qlty_excise_tarriff_heading" )
+ column=(type=char(50) updatewhereclause=yes name=group_title dbname="df_qlty_group.qlty_group_title" )
+ column=(type=decimal(2) updatewhereclause=yes name=df_qlty_detl_qlty_size1 dbname="df_qlty_detl.qlty_size1" )
+ column=(type=decimal(2) updatewhereclause=yes name=df_qlty_detl_qlty_size2 dbname="df_qlty_detl.qlty_size2" )
+ retrieve="  SELECT ~"min~".~"df_qlty_detl~".~"qlty_cd~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_title~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_gsm~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_ream_wt~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_rate_pmt~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_special_discount_pmt~",
+			~"min~".~"df_qlty_detl~".~"trade_disc_pmt~",    
+         ~"min~".~"df_qlty_detl~".~"qlty_excise_rate~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_excise_cess_rate~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_mill_code~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_excise_tarriff_heading~",   
+         ~"min~".~"df_qlty_group~".~"qlty_group_title~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_size1~",   
+         ~"min~".~"df_qlty_detl~".~"qlty_size2~"  
+    FROM ~"min~".~"df_qlty_detl~",   
+         ~"min~".~"df_qlty_group~"  
+   WHERE ( ~"min~".~"df_qlty_detl~".~"qlty_group_ix~" = ~"min~".~"df_qlty_group~".~"qlty_group_ix~" ) and  
+         ( rtrim(~"min~".~"df_qlty_detl~".~"qlty_cd~") >= isnull(:arg_start_cd, rtrim(~"min~".~"df_qlty_detl~".~"qlty_cd~"))  ) AND  
+         ( rtrim(~"min~".~"df_qlty_detl~".~"qlty_cd~") <= isnull(:arg_stop_cd, rtrim(~"min~".~"df_qlty_detl~".~"qlty_cd~"))  )  and
+			( ~"min~".~"df_qlty_detl~".~"rls_sheet~" = isnull(:arg_rs,~"min~".~"df_qlty_detl~".~"rls_sheet~"))
+ORDER BY ~"min~".~"df_qlty_detl~".~"qlty_title~" asc,
+			~"min~".~"df_qlty_detl~".~"qlty_cd~" ASC   
+" arguments=(("arg_co_ix", number),("arg_start_cd", string),("arg_stop_cd", string),("arg_rs", string)) )
+compute(band=header alignment="0" expression="uf_getconame( arg_co_ix )"border="0" color="0" x="1" y="4" height="65" width="1198" format="[general]"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="Quality Master List"border="0" color="0" x="1523" y="4" height="65" width="695"  font.face="Roman 17cpi" font.height="-10" font.weight="700"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Quality"border="0" color="0" x="1" y="132" height="65" width="257"  name=qlty_cd_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Code"border="0" color="0" x="1" y="196" height="65" width="147"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Quality"border="0" color="0" x="289" y="132" height="65" width="257"  name=qlty_title_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Title"border="0" color="0" x="289" y="200" height="65" width="183"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Gsm"border="0" color="0" x="1052" y="132" height="65" width="156"  name=qlty_gsm_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=header alignment="1" expression="'From Cd: ' + arg_start_cd + ' To Cd: '+ arg_stop_cd "border="0" color="0" x="2387" y="4" height="65" width="1098" format="[general]" visible="1~tif(isnull( arg_start_cd),0,if(isnull( arg_stop_cd),0,1))"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+text(band=header alignment="0" text="Size"border="0" color="0" x="1253" y="132" height="65" width="147"  name=size_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=1 alignment="0" tabsequence=32766 border="0" color="0" x="1" y="4" height="65" width="289" format="[general]"  name=qlty_cd edit.limit=15 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=2 alignment="0" tabsequence=32766 border="0" color="0" x="289" y="4" height="65" width="746" format="[general]"  name=qlty_title  resizeable=1 height.autosize=yes edit.limit=50 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="553648127" )
+column(band=detail id=3 alignment="1" tabsequence=32766 border="0" color="0" x="1052" y="4" height="65" width="156" format="[general]"  name=qlty_gsm edit.limit=0 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=detail alignment="0" expression="if(isnull(  df_qlty_detl_qlty_size1  ),'1', string(  df_qlty_detl_qlty_size1  ) )+if(isnull( df_qlty_detl_qlty_size2 ),'',' x ')+if(isnull( df_qlty_detl_qlty_size2  ),'', string( df_qlty_detl_qlty_size2   ))"border="0" color="0" x="1253" y="4" height="65" width="293" format="[general]"  name=size  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=8 alignment="1" tabsequence=32766 border="0" color="0" x="2405" y="104" height="65" width="257" format="[General]"  name=qlty_excise_rate visible="1~t0" edit.limit=0 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+line(band=summary x1="1" y1="44" x2="3530" y2="44" pen.style="0" pen.width="5" pen.color="0"  background.mode="1" background.color="536870912" )
+line(band=footer x1="225" y1="24" x2="2647" y2="24" pen.style="0" pen.width="5" pen.color="0"  background.mode="1" background.color="536870912" )
+compute(band=footer alignment="1" expression="'Page ' + page() + ' of ' + pageCount()"border="0" color="0" x="2940" y="4" height="65" width="545" format="[general]"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=footer alignment="2" expression="today()"border="0" color="0" x="2657" y="4" height="65" width="270" format="dd/mm/yy"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=footer alignment="2" text="PHJ014"border="0" color="0" x="1" y="4" height="65" width="220"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="ExcHdg"border="0" color="0" x="3073" y="132" height="65" width="220"  name=df_qlty_detl_qlty_excise_tarriff_heading_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Qlty"border="0" color="0" x="3342" y="132" height="65" width="147"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Group"border="0" color="0" x="3342" y="196" height="65" width="183"  name=group_title_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=11 alignment="1" tabsequence=32766 border="0" color="0" x="3018" y="4" height="65" width="275" format="[general]"  name=df_qlty_detl_qlty_excise_tarriff_heading edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=12 alignment="0" tabsequence=32766 border="0" color="0" x="3342" y="4" height="65" width="220" format="[general]"  name=group_title edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Tariff"border="0" color="0" x="3073" y="196" height="65" width="220"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Ream"border="0" color="0" x="1564" y="132" height="65" width="165"  name=qlty_ream_wt_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Wt."border="0" color="0" x="1564" y="196" height="65" width="165"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=4 alignment="1" tabsequence=32766 border="0" color="0" x="1564" y="4" height="65" width="165" format="####.0##"  name=qlty_ream_wt edit.limit=0 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Rate"border="0" color="0" x="1866" y="132" height="65" width="147"  name=qlty_rate_pmt_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="PMT"border="0" color="0" x="1902" y="196" height="65" width="110"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=5 alignment="1" tabsequence=32766 border="0" color="0" x="1738" y="4" height="65" width="293" format="0"  name=qlty_rate_pmt edit.limit=0 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Cess."border="0" color="0" x="2817" y="132" height="65" width="183"  name=qlty_excise_cess_rate_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Rate%"border="0" color="0" x="2817" y="196" height="65" width="183"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=9 alignment="1" tabsequence=32766 border="0" color="0" x="2817" y="4" height="65" width="183" format="[General]"  name=qlty_excise_cess_rate edit.limit=0 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Exc."border="0" color="0" x="2611" y="132" height="65" width="183"  name=qlty_excise_rate_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Rate%"border="0" color="0" x="2611" y="196" height="65" width="183"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=detail alignment="1" expression=" qlty_excise_rate "border="0" color="0" x="2611" y="4" height="65" width="183" format="[general]"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Spl."border="0" color="0" x="2154" y="132" height="65" width="147"  name=qlty_special_discount_pmt_t  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Disc.PMT"border="0" color="0" x="2007" y="196" height="65" width="293"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=6 alignment="1" tabsequence=32766 border="0" color="0" x="2044" y="4" height="65" width="257" format="0"  name=qlty_special_discount_pmt edit.limit=0 edit.case=any edit.autoselect=yes edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=7 alignment="1" tabsequence=0 border="0" color="0" x="2305" y="4" height="65" width="293" format="0"  name=df_qlty_detl_trade_disc_pmt  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Disc.PMT"border="0" color="0" x="2305" y="196" height="65" width="293"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="1" text="Trade"border="0" color="0" x="2414" y="132" height="65" width="183"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+line(band=header x1="1" y1="292" x2="3521" y2="292" pen.style="0" pen.width="5" pen.color="0"  background.mode="1" background.color="536870912" )
+line(band=header x1="1" y1="96" x2="3521" y2="96" pen.style="0" pen.width="5" pen.color="0"  background.mode="1" background.color="536870912" )
+ 

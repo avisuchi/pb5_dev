@@ -1,0 +1,55 @@
+################
+# Filename......: listener.ora
+# Node..........: local.world
+# Date..........: 24-MAY-94 13:23:20
+################
+LISTENER =
+  (ADDRESS_LIST =
+        (ADDRESS=
+          (PROTOCOL= IPC)
+          (KEY= oracle.world)
+        )
+        (ADDRESS=
+          (PROTOCOL= IPC)
+          (KEY= ORCL)
+        )
+        (ADDRESS=
+          (PROTOCOL= IPC)
+          (KEY= or2.world)
+        )
+        (ADDRESS=
+          (PROTOCOL= IPC)
+          (KEY= OR2)
+        )
+        (ADDRESS=
+          (COMMUNITY= NMP.world)
+          (PROTOCOL= NMP)
+          (SERVER= GNBBT2)
+          (PIPE= ORAPIPE)
+        )
+        (ADDRESS= 
+          (COMMUNITY= TCP.world)
+          (PROTOCOL= TCP)
+          (Host= gnbbt2)
+          (Port= 1521)
+        )
+        (ADDRESS= 
+          (COMMUNITY= TCP.world)
+          (PROTOCOL= TCP)
+          (Host= gnbbt2)
+          (Port= 1526)
+        )
+  )
+STARTUP_WAIT_TIME_LISTENER = 0
+CONNECT_TIMEOUT_LISTENER = 10
+TRACE_LEVEL_LISTENER = ADMIN
+SID_LIST_LISTENER =
+  (SID_LIST =
+    (SID_DESC =
+      (SID_NAME = ORCL)
+    )
+    (SID_DESC =
+      (SID_NAME = OR2)
+    )
+  )
+PASSWORDS_LISTENER = (oracle)

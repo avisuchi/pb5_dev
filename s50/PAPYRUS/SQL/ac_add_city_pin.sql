@@ -1,0 +1,1 @@
+alter table min.df_ac add (city varchar(100), pin varchar(10)) ;

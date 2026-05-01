@@ -1,0 +1,77 @@
+.LOG
+
+
+Cargo : Software For Cargo Service
+==================================
+
+
+Data Entry
+----------
+
+	Master Entry
+	------------
+	w_df_veh_ty_1
+	w_df_veh_1
+	w_df_city_1
+	w_df_inex_1
+	w_df_doc_1
+
+
+	Transaction Entry
+	-----------------
+	w_tr_cons_1
+	w_tr_manifest_1
+	w_tr_dely_1
+	w_tr_fapost_gen_cons_1
+	w_tr_fapost_gen_dely_1
+	w_tr_fa_trv_1
+
+
+Listings
+--------
+	w_city_list
+	w_veh_list
+	w_veh_ty_list
+
+
+Document
+--------
+	d_tr_manifest_print_1 
+	.	Bill Printout
+
+
+Reports
+-------
+	w_cons_reg
+	w_cons_claim_reg
+	w_cons_on_transit
+	w_cons_rebate_reg
+	w_cons_delivered_reg
+	w_cons_undelivered_reg
+	w_daily_collect_stmt	(D/S)	
+	.	Consignment Stock statement	
+
+	w_ac_cb_abbr_trv
+	w_ac_cb_trv
+	w_ac_ledger_abbr_trv
+	w_ac_ledger_trv
+	w_ac_trial_trv
+	w_pb_jrnl_trv
+	w_doc_renewal
+	w_doc_renewal_smry
+
+
+----
+
+
+5:48 PM 9/22/2003
+
+12:02 PM 9/23/2003
+
+9:58 AM 9/24/2003
+
+10:14 AM 9/26/2003
+
+7:21 PM 9/27/2003
+
+12:12 PM 9/28/2003

@@ -1,0 +1,7 @@
+
+select * from min.tr_sale,min.tr_sale_detl
+where cons_ix in(
+select sd.cons_ix from min.tr_sale_detl sd 
+group by sd.cons_ix
+having count(*) > 1 )
+and min.tr_sale.sale_ix =  min.tr_sale_detl.sale_ix;

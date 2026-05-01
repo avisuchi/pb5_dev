@@ -1,0 +1,17 @@
+MT/is_unique
+============
+11.06.03
+
+is_unique =	N for Cash/OwnCq
+			 = Y otherwise (PartyCq/Hundi/etc)
+
+payment allowed to use instruments either selected or typed
+	Typed instruments must be NOT is_unique (Cash/OwnCq) 
+
+report only is_unique instruments (in instrument based reports)
+	
+do not check uniqueness of OwnCq (as not is_unique)
+
+OwnCq could be re-circulated back to us. They may then be selected and re-issued
+	but they may also be typed and re-issued.
+

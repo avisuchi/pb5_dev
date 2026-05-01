@@ -1,0 +1,31 @@
+Comparing files y.txt and Z2.TXT
+***** y.txt
+  Event Name: open
+    0038: if gnv_app.triggerevent( "ue_chksiteset" ) > 0 then
+    0040:  inv_chksite = gnv_app.dynamic of_get_chksite( )
+    0041: // note: ib_chksite & inv_chksite are independant
+    0043: // occasionally, inv_chksite may be valid 
+    0044: //   while ib_chksite is false (the window has turned it off), 
+    0047:   if isvalid( inv_chksite ) then
+    0050:    m_master_detail_entry_sheet_02.m_tools.m_chksite_grant.visible = true
+    0051:    m_master_detail_entry_sheet_02.m_tools.m_chksite_grant.enabled = true
+    0052:    m_master_detail_entry_sheet_02.m_tools.m_chksite_setup.visible = true
+    0053:    m_master_detail_entry_sheet_02.m_tools.m_chksite_setup.enabled = true
+    0054:    // note: there is no flag to turn off these, but user may override event m_chksite_...
+ 
+***** Z2.TXT
+  Event Name: open
+    0060: if gnv_app.triggerevent( "ue_chksiteset" ) > 0 then
+    0062:  inv_chksite = gnv_app.dynamic of_get_chksite( )
+    0063: // note: ib_chksite & inv_chksite are independant
+    0065: // occasionally, inv_chksite may be valid 
+    0066: //   while ib_chksite is false (the window has turned it off), 
+    0069:   if isvalid( inv_chksite ) then
+    0072:    m_master_detail_entry_sheet_02.m_tools.m_chksite_grant.visible = true
+    0073:    m_master_detail_entry_sheet_02.m_tools.m_chksite_grant.enabled = true
+    0074:    m_master_detail_entry_sheet_02.m_tools.m_chksite_setup.visible = true
+    0075:    m_master_detail_entry_sheet_02.m_tools.m_chksite_setup.enabled = true
+    0076:    // note: there is no flag to turn off these, but user may override event m_chksite_...
+ 
+*****
+

@@ -1,0 +1,10 @@
+CREATE TABLE MIN."MIN_CONST"
+       ("MIN_CONST_IX" NUMBER(18,0) NOT NULL  constraint min_const_PK primary key,
+       "CONST_USER" VARCHAR2(50) NOT NULL,
+       "CONST_NAME" VARCHAR2(50) NOT NULL,
+       "CONST_VALUE" VARCHAR2(2000),
+       "CONST_DEFAULT" VARCHAR2(50),
+       "CONST_REMARKS" VARCHAR2(100)
+       );
+ 
+ 

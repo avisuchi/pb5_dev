@@ -1,0 +1,7 @@
+		Banquets				Root
+w_tabk_rpt	Banquets Report			Banquets
+w_tr_hguest_3	Banquet Reservations Info		Banquets 
+w_df_funtype_1	Function Types Master		Banquets
+w_df_option_1	Menu Options Master		Banquets
+w_df_subtbl_1	Sub-Tables / Banquet Partitions 	F&B masters
+w_df_subses_1	Sub-Sessions			F&B masters

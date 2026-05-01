@@ -1,0 +1,24 @@
+string ls_prfx, ls_co_cd
+
+ls_co_cd = ...
+
+
+
+ls_prfx = trim( dw_master.object.po_no[1] )
+
+if right(ls_prfx, 1) = '.' then
+	//
+else
+	return
+end if
+
+ls_prfx = mid( ls_prfx, 1, len(ls_prfx - 1)) 
+
+ls_po_no = uf_nextseqyrval(ls_co_cd + ':PO:' + ls_prfx, dw_master.object.po_dt[1], ls_prfx, false)
+update min.tr_po set 
+	po_no = :ls_ref_no
+	where po_ix = :ld_po_ix;
+dw_master.object.po_no[1] = ls_po_no
+
+
+return 1

@@ -1,0 +1,57 @@
+.LOG
+
+
+Travel Notes
+============
+
+.	Date of Journey can be changed subject to availability of seat
+
+
+
+Booking Of Tickets
+------------------
+
+Booking can be done in three ways :
+	Directly
+	By Agent
+	By Branch
+
+Commision is to be paid if booking is done thru :
+	By Agent
+	By Branch
+
+Booking can be done in advance but only 25 seats are alloted
+
+
+
+
+
+Cancellation of Tickets
+-----------------------
+Cancellation charge is to be deducted at the time of cancellation
+Diff. time slabs are defined for diff. Cancellation charge (10,20,30,40)  
+cancellation of ticket booked by agent : comm. is paid only on amt. received as cancellation charge
+cancellation of ticket booked by branch : comm. is paid only on amt. received as cancellation charge
+
+
+
+
+
+
+
+Outputs
+-------
+	Individual Tickets will be printed
+
+
+
+
+
+
+
+
+
+
+5:49 PM 8/25/2003
+
+1:33 PM 9/15/2003

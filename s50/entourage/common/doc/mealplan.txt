@@ -1,0 +1,53 @@
+Meal Plan Accounting:
+
+1.	mlplan_style = 1 (show actuals)
+  	================
+
+	at time of bill entry:
+	
+	Credit Sales F&B			(actual)
+	Debit	Guest 				(covered by plan)
+	Debit Guest 				(excess)
+
+2. mlplan_style = 2 (hide actuals)
+	================
+
+	at time of bill entry:
+	
+	Credit Sales F&B 				(actual)
+	Debit Meal Plan Sales A/c 	(covered by plan)
+	Debit Guest	 					(excess)
+
+	at time of Buffet bill raising (thru manual entries)
+	Credit Meal Plan Sales A/c 	(meal plan rate)
+	Debit Guest A/c					(meal plan rate)
+
+3.	mlplan_style = 3 (included in room rate)
+	================
+
+	at time of bill entry:
+
+	Credit Sales F&B 				(actual)
+	Debit Meal Plan Sales A/c 	(covered by plan)
+	Debit Guest	 					(excess)
+
+	at time of room charges generation:
+	Debit Guest A/c				(room rate inclusive of meal plan)	
+	Credit Room Sales A/c 		(room rate inclusive of meal plan)	
+	Debit  Room Sales A/c 		(meal plan rate)
+	Credit Meal Plan Sales A/c (meal plan rate)
+		
+4.	the first system used for Fixed Rate meal plan 
+	now being altered due to problems : 
+	1.	the meal plan credit should go to another a/c
+
+	at time of bill entry:
+
+	Credit Sales F&B 					(actual)
+	Debit Guest	 						(actual)
+	
+	at time of meal plan generation (by using Deficit Posting option):
+
+	Credit Meal Plan Sales A/c 	(meal plan rate)
+	Debit Guest							(meal plan rate)
+

@@ -1,0 +1,37 @@
+.LOG
+
+
+WorkShop : 
+====================================
+
+A.	Stores
+--------------
+Purchase Bill Details
+Issues Details ( To Vehicles )
+Inventory Valuation ( Wgtd. Avg. )
+
+
+B.	Job / Service
+---------------------
+Labour Master with rates
+Vehicle master with Monthly rates
+Job wise Labour & spare issues
+Spare Issues Bill
+Labour Done Bill
+
+
+C.	Staff Salary
+--------------------
+Normal Working Days
+Extra Working Days
+Basic Salary + Extra Work = Gross Salary
+Extra Work = ( Basis Salary / Normal Working Days ) * Extra Working Days
+
+
+--------
+
+
+
+8:15 PM 14/04/04
+
+8:54 PM 14/04/04

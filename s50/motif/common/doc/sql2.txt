@@ -1,0 +1,20 @@
+1. df_rtlist
+		rtlist_ix
+	rtlist_cd
+	rtlist_title
+
+2. df_rate
+		rate_ix
+	rtlist_ix
+	base_ix
+	from_dt
+
+3. df_rate_detl	
+		rate_ix
+		rate_detl_ix
+		slno	
+	color_ix
+	unit_rt	* 15
+
+ 
+	

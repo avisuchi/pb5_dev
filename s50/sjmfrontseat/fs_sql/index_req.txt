@@ -1,0 +1,10 @@
+Index requirement
+
+tr_fa_detl
+	1. adj_id 			duplicate
+	2. orig_adj_id 	unique
+
+tr_gnb_ord_detl
+	1. ord_ix,item_ix
+
+tr_gnb_spchbl_detl

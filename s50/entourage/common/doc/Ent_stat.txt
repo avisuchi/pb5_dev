@@ -1,0 +1,59 @@
+Entourage :- As On 08/11/2K
+
+Changes in entry
+
+1.	w_df_cust_1:	table: df_cust
+add col. Address
+remove detail from w_df_cust_1 (i.e. hide)
+	(Done 09/11)
+
+2.	df_rtlist: 
+add col. co_ix
+part no in rtlist detail
+(Done 09/11)
+
+3.	Rate Xfer set reason to null by defa
+
+4.	Part no . pickup in rmbk & tr hguest
+
+Reports
+
+1.	CVGR:
+	Select : cust_ix ( <no company>),rtlist(<all>),
+as_on_dt lies between valid fr - to date	 		
+Grp level 1 :co_name   address
+Grp level 2 :rtlist (title)
+Grp level 3 :1)room type - meal plan - currency
+			Occupancy detail
+			Meal detail
+		 2)room type - meal plan - currency
+			Occupancy detail
+			Meal detail
+	Discount detail and part no.
+	( Done 14/11 )
+2.	Chkin List :list function to bring billing instruction disc/srv chrg % 
+	( Done 10/11)
+3.	Room xfer , Rate xfer (prn- uid,udt)
+	( Done 11/11 )
+4.	Rate diff from rate list  -  Discounted rate rpt  w_rm_rt_list_rt_rpt
+5.	Room Chrg Gen Rpt ( option for discount rate)
+6.	Discount Reg ( pos) - data truncated
+7.	Charges register variation
+	print only when a particular col occurs
+	subtable - for taxes
+	cgtype - <All>
+	print date, cgtype wise   w_chrg_reg_2
+8.	w_cnd_df_item_1,w_df_item_group_1  change inheratence
+	( done 11/11 )
+9.	Consolidated Sales Summary ( meal plan )
+10.	Sales Register ( for taxes ) - correct plan related
+11.	Ledegers option for A/c cd to A/c cd
+12.	Payroll - leave register, attendence input sheet
+	( Done 15/11 )
+13.	Employee status rpt for trainee,probation
+	dept,employee wise for not terminated       w_emp_trng_list
+
+Other's 
+
+1.	printing of kot/bill problem
+2.	s.tax diff inprint & screen

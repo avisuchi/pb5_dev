@@ -1,0 +1,1 @@
+alter table min.tr_inv add(excise_rate numeric (10,2)); 

@@ -1,0 +1,8 @@
+Payroll Rectification
+
+epf form 12,6,3 rectified
+pay slip generation wf_update_paysum function rectified for edli,adm chrg,edli adm chrg
+pay slip generation wf_pf_fpf function rectified for fpf_ba_amt not more then 5000
+delete botton script change for all delete
+Adv return entry added.
+(Drop forgien key pc_ix,prd_ix from sybase central of ti_py_advadj)

@@ -1,0 +1,21 @@
+Dear Sir,
+To get ICICI banks in  your cash flow stmnt please refer the following instruction as given below
+ 
+Open the menu as
+~Minisoft Housekeeping -> Minisoft Internal -> FA Posting Info
+
+Select "d_cash_flow" item from the First Drop Down 
+you will get four row in detail column as Module id ,Post id, Pb ix /ac ix and print summary with their corresponding values
+
+column_1,column_2,column_3 and column_4 represent the column in the cash flow stmnt with the corresponding accounts those are specified here ( in fa posting info ) in the pb ix / ac ix column. So by changing the value of ac ix here and after saving you can get your required cash flow stmt.
+
+For example
+
+if you change the third row value from Vysya Bank to ICICI Bank then in cash flow stmt third column  will change to ICICI bank code and the corresponding amount will come.
+
+Note : Don't Change or delete any other value which may jeopardize your system don't delete any row also.
+
+Just change the value of ac ix column according your requirement in cash flow stmnt column sequence. after changing you must have to save it.
+
+Regards
+Minisoft Pvt Limited

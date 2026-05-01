@@ -1,0 +1,1 @@
+alter table min.tr_gnb_spchbl_detl modify hnd_rate numeric(8,4);

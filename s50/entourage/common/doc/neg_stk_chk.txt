@@ -1,0 +1,6 @@
+Negative Stock Checking
+=======================
+
+1. Run generation for taking balance of stock
+2. If in Item Master Stock maintenance is changed, generation is to be run 
+3. Stock balance is generated only for current site_ix

@@ -1,0 +1,1 @@
+alter table min.tr_sale modify adj_per numeric (10,3);

@@ -1,0 +1,93 @@
+$PBExportHeader$d_rol.srd
+release 5;
+datawindow(units=0 timer_interval=0 color=16777215 processing=0 print.documentname="" print.orientation = 0 print.margin.left = 0 print.margin.right = 0 print.margin.top = 0 print.margin.bottom = 250 print.paper.source = 0 print.paper.size = 0 print.prompt=no )
+header(height=325 color="536870912" )
+summary(height=45 color="536870912" )
+footer(height=81 color="536870912" )
+detail(height=89 color="553648127" )
+table(column=(type=char(15) updatewhereclause=yes name=citem dbname="item" )
+ column=(type=char(50) updatewhereclause=yes name=ctitle dbname="title" )
+ column=(type=decimal(4) updatewhereclause=yes name=crol dbname="rol" )
+ column=(type=decimal(4) updatewhereclause=yes name=cqnty dbname="qnty" )
+ column=(type=decimal(4) updatewhereclause=yes name=clast_rate dbname="last_rate" )
+ column=(type=date updatewhereclause=yes name=clast_date dbname="last_date" )
+ column=(type=char(10) updatewhereclause=yes name=clast_narration dbname="last_narration" )
+ retrieve=" SELECT 
+       max(~"min~".~"df_item~".~"item_cd~") as item,
+         max(~"min~".~"df_item~".~"item_title~") as title,   
+         max(~"min~".~"df_item~".~"rol_qnty~")as rol,   
+         sum(~"min~".~"ti_itld~".~"qnty~") as qnty,
+      (select max( rate ) 
+             from min.tr_purch o, min.tr_purch_detl od
+            where o.purch_ix = od.purch_ix and
+                  od.item_ix = ~"min~".~"ti_itld~".~"item_ix~" and
+                  o.docdt =
+                ( select max( docdt )
+             from min.tr_purch p, min.tr_purch_detl pd
+            where p.purch_ix = pd.purch_ix  and
+            pd.item_ix = ~"min~".~"ti_itld~".~"item_ix~" ) ) last_rate,
+         ( select max( docdt ) 
+             from min.tr_purch o, min.tr_purch_detl od
+            where o.purch_ix = od.purch_ix and
+                  od.item_ix = ~"min~".~"ti_itld~".~"item_ix~" and
+                  o.docdt =
+             ( select max( docdt )
+             from min.tr_purch p, min.tr_purch_detl pd
+            where p.purch_ix = pd.purch_ix and
+                  pd.item_ix = ~"min~".~"ti_itld~".~"item_ix~" ) )last_date,
+           ( select max( od.narration ) 
+             from min.tr_purch o,min.tr_purch_detl od
+            where o.purch_ix = od.purch_ix and
+                  od.item_ix = ~"min~".~"ti_itld~".~"item_ix~" and
+                  o.docdt =
+             ( select max( docdt )
+             from min.tr_purch p, min.tr_purch_detl pd
+            where p.purch_ix = pd.purch_ix and
+                  pd.item_ix = ~"min~".~"ti_itld~".~"item_ix~" )) last_narration
+    
+  
+    FROM ~"min~".~"df_item~",   
+         ~"min~".~"ti_itld~"
+
+
+   WHERE ( ~"min~".~"df_item~".~"item_ix~" = ~"min~".~"ti_itld~".~"item_ix~" )and
+         ( ~"min~".~"ti_itld~".~"itld_dt~" <=  isnull( date( :arg_fr_dt ), ~"min~".~"ti_itld~".~"itld_dt~" ) ) and
+			( ~"min~".~"ti_itld~".~"godown_ix~" =  :arg_godown_ix or :arg_godown_ix is null)and
+         ( ~"min~".~"df_item~".~"item_cd~" 
+                     between isnull( :arg_start_item_cd, ~"min~".~"df_item~".~"item_cd~" )
+                         and isnull( :arg_stop_item_cd, ~"min~".~"df_item~".~"item_cd~" ))
+                   
+
+    group by   ~"min~".~"ti_itld~".~"item_ix~"
+      having   qnty < rol
+   order by item
+" arguments=(("arg_fr_dt", date),("arg_start_item_cd", string),("arg_stop_item_cd", string),("arg_godown_ix", number)) )
+compute(band=header alignment="0" expression=" arg_fr_dt "border="0" color="0" x="1943" y="0" height="65" width="462" format="dd/mm/yy"  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Indent on"border="0" color="0" x="1404" y="0" height="65" width="330"  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="0" text="Item Code && Title"border="0" color="0" x="97" y="124" height="65" width="622"  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+line(band=header x1="14" y1="96" x2="3434" y2="96" pen.style="0" pen.width="5" pen.color="0"  background.mode="2" background.color="16777215" )
+line(band=header x1="14" y1="272" x2="3429" y2="272" pen.style="0" pen.width="5" pen.color="0"  background.mode="2" background.color="16777215" )
+text(band=header alignment="0" text="rate"border="0" color="0" x="2945" y="196" height="65" width="147"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+text(band=header alignment="2" text="<-----Last purchase----->"border="0" color="0" x="2533" y="124" height="65" width="915"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+text(band=header alignment="0" text="from"border="0" color="0" x="3306" y="196" height="65" width="147"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+text(band=header alignment="0" text="date"border="0" color="0" x="2634" y="196" height="65" width="147"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+text(band=header alignment="1" text="Indent
+Qty"border="0" color="0" x="2295" y="124" height="129" width="220"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+text(band=header alignment="1" text="Current
+Stock"border="0" color="0" x="1829" y="124" height="129" width="257"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+text(band=header alignment="1" text="ReOrder
+Level"border="0" color="0" x="1413" y="124" height="129" width="257"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="2" background.color="16777215" )
+column(band=detail id=2 alignment="0" tabsequence=32766 border="0" color="0" x="339" y="4" height="65" width="1020" format="[general]"  name=ctitle edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=3 alignment="1" tabsequence=32766 border="0" color="0" x="1372" y="4" height="65" width="380" format="0"  name=crol edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=1 alignment="0" tabsequence=32766 border="0" color="0" x="10" y="4" height="65" width="316" format="[general]"  name=citem edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=7 alignment="0" tabsequence=32766 border="0" color="0" x="3164" y="4" height="65" width="330" format="[general]"  name=clast_narration edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=5 alignment="1" tabsequence=32766 border="0" color="0" x="2867" y="4" height="65" width="289" format="0.00"  name=clast_rate edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=6 alignment="0" tabsequence=32766 border="0" color="0" x="2579" y="4" height="65" width="243" format="dd/mm/yy"  name=clast_date edit.name="DD/MM/YY" editmask.mask="DD/MM/YY" editmask.focusrectangle=no  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=4 alignment="1" tabsequence=32766 border="0" color="0" x="1770" y="4" height="65" width="362" format="0"  name=cqnty edit.limit=0 edit.case=any edit.autoselect=yes  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=detail alignment="1" expression=" if(isnull(crol),0, crol )  -  if(isnull(cqnty ),0, cqnty )"border="0" color="0" x="2149" y="4" height="65" width="366" format="0"  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+line(band=summary x1="14" y1="20" x2="3429" y2="20" pen.style="0" pen.width="5" pen.color="0"  background.mode="2" background.color="16777215" )
+line(band=footer x1="261" y1="36" x2="2382" y2="36" pen.style="0" pen.width="5" pen.color="0"  background.mode="1" background.color="536870912" )
+text(band=footer alignment="2" text="FLI001"border="0" color="0" x="10" y="4" height="65" width="220"  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=footer alignment="2" expression="today()"border="0" color="0" x="2401" y="4" height="65" width="449" format="dd/mm/yy"  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=footer alignment="1" expression="'Page ' + page() + ' of ' + pageCount()"border="0" color="0" x="2885" y="4" height="65" width="618" format="[general]"  font.face="Roman 10cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+  

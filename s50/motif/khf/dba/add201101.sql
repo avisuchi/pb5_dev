@@ -1,0 +1,1 @@
+alter table min.df_pty add(prn_yn char(1));

@@ -1,0 +1,1 @@
+alter table min.tr_chal_inv modify col_3_rate numeric (10,3);

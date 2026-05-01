@@ -1,0 +1,6 @@
+Workshop Mgmt Notes
+-------------------
+
+1.	Stores returns are not linked to the original requisition 	
+	(rjob_req_ix) as they are of no importance to wk mgmt.
+	

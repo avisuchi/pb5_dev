@@ -1,0 +1,21 @@
+
+
+***********************************************************************
+Fatal OSN connect error 12203, connecting to:
+ (DESCRIPTION=(CONNECT_DATA=(SID=ORCL)(CID=(PROGRAM=PB050.EXE)(HOST=Windows 95 PC)(USER=pa)))(ADDRESS_LIST=(ADDRESS=(PROTOCOL=ipc)(KEY=oracle.world))(ADDRESS=(COMMUNITY=tcp.world)(PROTOCOL=TCP)(Host=min_n41)(Port=1521))(ADDRESS=(COMMUNITY=tcp.world)(PROTOCOL=TCP)(Host=min_n41)(Port=1526))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 2.3.2.1.0 - Production
+	Windows NT TCP/IP NT Protocol Adapter for 32-bit Windows: Version 2.3.2.1.3 - Production
+  Time: 12-MAR-00 10:32:41
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:unable to connect to destination
+    ns main err code: 12541
+    TNS-12541: TNS:no listener
+    ns secondary err code: 12560
+    nt main err code: 511
+    TNS-00511: No listener
+    nt secondary err code: 61
+    nt OS err code: 0

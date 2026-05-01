@@ -1,0 +1,126 @@
+1. Job Card opening when vehicle accepted. 	(already exists )
+
+
+	tr_rjob 	already present
+	=======
+	chas_ix 
+	cust_ix 
+	job_type (Service/Repair)
+	
+	add :
+	job_dtm 
+	mech_ix
+	active_flg	defa=Y
+
+2. Job Analysis 
+
+	tr_rjob_anly
+	============
+	rjob_ix
+	rjob_anly_ix
+	slno		auto
+	anly_dtm	defa system
+	mech_ix
+	due_dtm
+
+	tr_rjob_labr
+	============
+	rjob_ix
+	rjob_labr_ix
+	slno		automatic
+	rjob_anly_ix	show latest (by slno) by default
+	labr_ix
+
+
+3. Job Allotment
+
+	tr_rjob_allot
+	=============
+	rjob_ix
+	rjob_allot_ix
+	slno		auto
+	rjob_labr_ix	c/f	; latest by defa
+	allot_dtm	c/f
+	mech_ix
+	mech_role
+	estm_hrs	c/f
+	
+	? Sublets
+
+
+4. Spare Parts requisition	
+	
+	tr_rjob_req
+	===========
+	rjob_ix
+	rjob_req_ix
+	slno		auto
+	req_dtm		defa system
+	req_no		auto
+	item_ix		use of code method
+	qnty		defa=1
+	canc_flg	initial=N
+
+	note: logic for pending requisitions :
+	1.	tr_rjob_req.canc_flg = N
+	2.	  sum( tr_gnb_spchbl_detl.qnty )
+		+ sum( tr_gnb_spchbl_detl.canc_qnty )	
+		< tr_rjob_req.qnty 
+		
+5. Spare Parts issue (already exists )
+
+	tr_gnb_spch (already exists )
+	===========				
+	add :
+	issue_dtm	
+	
+	tr_gnb_spchbl_detl (already exists )
+	==================
+	pick up pending requisitions when job is selected.
+	add :
+	rjob_req_ix	auto pickup ; this will provide the link
+	canc_qnty	defa=0
+
+
+6. Mechanic Time Card
+
+	tr_work
+	============
+	work_ix
+	mech_ix
+	rjob_ix
+	rjob_labr_ix	
+	role
+	from_dtm
+	to_dtm
+	hrs		decimal(1)
+	
+7. Road Test
+
+	tr_rjob_rtst
+	============
+	rjob_ix
+	rjob_rtst_ix
+	slno		auto
+	rtst_dtm	defa system
+	mech_ix
+	stat		dddw cd/title master with 'OK', etc...
+	remarks
+					
+8. Gate Pass
+
+	tr_rjob_gp
+	=============
+	rjob_ix
+	rjob_gp_ix
+	slno		auto
+	gp_dtm		defa system
+	mech_ix	
+	stat		dddw cd/title master with 'OK', etc...
+	remarks
+
+9. Attendance link
+
+
+
+

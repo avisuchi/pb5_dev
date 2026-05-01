@@ -1,0 +1,25 @@
+Truncate Table "min"."tr_slip_temp";
+
+
+CREATE TABLE "min"."tr_slip_temp"
+(
+	"slip_ix"       		numeric(18,0) NOT NULL,
+	"slip_no"       		varchar(18) NOT NULL,
+	"slip_date"     		date NOT NULL,
+	"vehicle_no"    		varchar(50) NOT NULL,
+	"vehicle_ix"    		numeric(18,0) NOT NULL,
+	"ac_name"        		varchar(200) NOT NULL,
+	"ac_ix"	        		numeric(18,0) NOT NULL,
+	"item_code"     		varchar(15) NOT NULL,
+	"item_ix"	     		numeric(18,0) NOT NULL,
+	"nw_ton"        		numeric(18,4) NOT NULL,
+	"rt_per_ton"    		numeric(18,4) NOT NULL,
+	"dis_amt"       		numeric(18,4) NOT NULL,
+	"file_loc" 				numeric(2) NOT NULL,	     
+	"create_dt"     		datetime NOT NULL,
+	PRIMARY KEY ("slip_ix")
+);
+//
+CREATE UNIQUE INDEX "slip_no"
+        ON "min"."tr_slip_temp"
+        ("slip_no");

@@ -1,0 +1,32 @@
+-- to be run on the h/o server, before exporting data
+-- in the foll. example, the site_ix of the new site is to be 2. The site ix of an existing similar site is 7.
+-- I am not sure whether the name is seq_site or site_seq. please verify.
+
+insert into min.df_site (site_ix, site_cd, site_title, site_seq_min, site_seq_max)
+	values
+	( 8, 'SLG', 'SILIGURI', 7000000001, 8000000000);
+-- the values are to be set based on the new site ix.
+commit ;
+
+insert into min.xt_xfer_ix( site_ix, seq_currval) 
+	values
+	( 8, 2006166258 );
+
+-- the ix value in the above sql should be changed to the current value (select min.seq_site.nextval from dual;)
+ 
+commit ;
+
+create table min.z_tab as select * from min.xd_xfer_tab where site_ix = 7;
+commit ;
+
+
+
+update min.z_tab set site_ix = 8;
+commit ;
+
+insert into min.xd_xfer_tab
+	select * from min.z_tab;
+commit ;
+drop table min.z_tab;
+
+select site_ix, count(*) from min.xd_xfer_tab group by site_ix;

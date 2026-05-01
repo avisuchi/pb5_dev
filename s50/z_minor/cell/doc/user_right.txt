@@ -1,0 +1,5 @@
+w_min_pwd_from_menu		Password For User Rights
+w_df_rights_1			User Rights
+w_user_mnt			User Maintenance
+w_grant_objects			Grant Objects
+w_menu_up_1			Menu Update

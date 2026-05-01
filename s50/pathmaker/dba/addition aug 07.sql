@@ -1,0 +1,1 @@
+alter table min.df_resou_type add(budg_exp_rate numeric(10,2));

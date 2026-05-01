@@ -1,0 +1,17 @@
+delete from min.df_py_emp
+where dt_of_ter <= '2024-04-01' 
+and not exists (select ac_emp_ix from min.df_cust where  ac_emp_ix = emp_ix)
+and not exists (select sales_emp_ix from min.df_cust where  sales_emp_ix = emp_ix)
+and not exists (select bnq_emp_ix from min.df_cust where  bnq_emp_ix = emp_ix)
+and not exists (select l.emp_ix from min.df_py_leave l where  l.emp_ix = min.df_py_emp.emp_ix)
+and not exists (select a.emp_ix from min.ti_py_advadj a where  a.emp_ix = min.df_py_emp.emp_ix)
+and not exists (select t.emp_ix from min.ti_py_pay t where  t.emp_ix = min.df_py_emp.emp_ix)
+and not exists (select h.bnq_emp_ix from min.tr_hguest h where  h.bnq_emp_ix = min.df_py_emp.emp_ix)
+and not exists (select d.emp_ix from min.tr_py_adv d where  d.emp_ix = min.df_py_emp.emp_ix)
+and not exists (select z.emp_ix from min.tr_py_att z where  z.emp_ix = min.df_py_emp.emp_ix)
+
+ ;
+commit;
+
+select * from min.df_py_emp
+where dt_of_ter <= '2024-04-01' ;

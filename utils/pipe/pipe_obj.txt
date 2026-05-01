@@ -1,0 +1,59 @@
+1	Co.Group	p_02a_df_co_group
+2	Company	p_03_df_co
+3	Ac.Group	p_01_df_acsl_gr
+4	Ac.G	p_02_df_ac_group
+5	Ac.Year	p_04_df_acyear
+6	Ac.Entry	p_05_df_ac
+7	Acgr	p_07_df_acgr
+8	Ac grp exp	p_08_df_acgroup_exp
+9	Cost	p_09_df_cost
+10	Borr Area	p_04a_df_borr_area
+11	Cont.	p_30c_df_contractor
+12	Godown	p_11_df_godown
+13	Pb	p_13_df_pb
+14	Item Gr	p_29_df_item_gr
+15	Item	p_12_df_item
+16	Agg Mix	p_03a_df_agg_mix
+17	Act Grp	p_30_df_act_group
+18	Act	p_30a_df_act
+19	Item Req	p_07a_df_item_req
+20	Loc	p_30e_df_location
+21	Res.Type	p_30b_df_resou_type
+22	Equipment	p_30d_df_equip
+23	Doc	p_28_df_doc
+24	Cont.Rt	p_05a_df_contr_rt
+25	Fa post	p_10_df_fa_post
+26	Codept	p_14_df_py_codept
+27	Emp	p_15_df_py_emp
+28	Leave	p_16_df_py_leave
+29	Ac Budg	p_25_df_ac_budg
+30	Cost Budg	p_27_df_cost_budg
+31	Ac list	p_26_df_ac_list
+32	Menu	p_18_menu
+33	Pay Prd	p_17_df_py_prd
+34	Itld	p_19_ti_itld
+35	Loc Act Budg	p_30f_df_location_act_budg
+36	Res Req	p_30c_df_resou_reqd
+37	Fa	p_31_tr_fa
+38	Fa Detl	p_32_tr_fa_detl
+39	Fa item	p_33_tr_fa_item
+40	Fa doc	p_33b_tr_fa_doc
+41	Act Bill	p_33c_tr_act_bill
+42	Act Compl	p_33d_tr_act_compl
+43	Attendance	p_37_tr_py_att
+44	Advance	p_37a_ti_py_adv
+45	Advance Adj	p_37b_ti_py_advadj
+46	Payroll gen	p_38_ti_py_pay
+47	Paysum	p_39_ti_py_paysum
+48	Paysumco	p_39a_ti_py_paysum_co
+49	Issue	p_40_tr_issue
+50	Issue Detl	p_41_tr_issue_detl
+51	Purch	p_42_tr_purch
+52	Purch detl	p_42_tr_purch_detl
+53	Equip Gen	p_34_ti_equip_exp_gen
+54	Act Gen	p_36a_ti_act_exp_gen
+55	Rcpt	p_48_tr_rcpt
+56	Rcpt Detl	p_49_tr_rcpt_detl
+57	Pymnt	p_44_tr_py_pmnt
+58	Recv	p_45_tr_py_recv
+59	Equip Km Read	p_47_tr_equip_km_read

@@ -1,0 +1,1 @@
+alter table min.df_ac add(fbt_perc numeric (10,2));

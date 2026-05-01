@@ -1,0 +1,11 @@
+File Structure for indent master file 
+Total Record Length        : 30 Characters
+Field Name           Length  Position
+==================   ======= ==========
+
+Slac                   4       01 - 04   Item Serial No.
+Sono                   1       05 - 06   (Leave it Blank)
+Item Code             10       06 - 15   
+Item title             9       16 - 30
+Discount Code          2       31 - 32
+Group Code             1       32 - 33 

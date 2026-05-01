@@ -1,0 +1,11 @@
+To start a DB that has been backed up with Log, 
+	but the backed up Log file has been misplaced:
+
+1.	Use dbeng6 -f ... to start the DB
+	The DB will not start, however.
+
+2. Now remove the Log file information thru Change Log Info
+
+3. Now the DB can be started up normally
+
+

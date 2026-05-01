@@ -1,0 +1,1 @@
+alter table min.df_cust_group add(cust_group_name varchar(50));

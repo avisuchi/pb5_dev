@@ -1,0 +1,1 @@
+alter table min.tr_inv_detl add (assess_rate numeric (12,2));

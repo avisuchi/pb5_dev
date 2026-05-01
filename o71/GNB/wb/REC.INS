@@ -1,0 +1,46 @@
+To Exe. Console Operation
+
+
+Send the following files to Dealers to send there Annual Indent
+Orders in Floppy.
+
+File Structure for all the 3 data files 
+Total Record Length        : 60 Characters
+Field Name           Length  Position
+==================   ======= ==========
+
+Slac                   4       01 - 04   (Blank Now) Enter Your Slac No.
+Sono                   6       05 - 10   (Leave it Blank)
+Line No.               5       11 - 15   
+Partno                 9       16 - 24
+Delivery Schedule      4       25 - 28
+Limit Code             1       29 - 29 
+Quantity               6       30 - 35   (Blank Now) Enter Qty for this Schedule
+Description           20       36 - 55
+Model                  2       56 - 57
+Filler                 1       58 - 58   (Leave it Blank )
+Record Type            2       59 - 60   (LR - Line Record)
+
+
+Create First Record In Order file with following details.
+=========================================================
+
+Field Name           Length  Position    (60 Chars).
+==================   ======= ==========
+
+Slac                   4       01 - 04   Your Slac No.
+Sono                   6       05 - 10   Leave Spaces.  
+Customer Order Ref    35       11 - 45   Your Order Reference.          
+Customer Order Date    6       46 - 51   Your Order Date in DDMMYY.
+Mode of Transport      1       52 - 52   Transport Code (Refer Our File Layout
+					 Already Circulated)
+Mode of Payment        1       53 - 53   Payment Mode   (    -do-   )
+Sales Tax Code         2       54 - 55   Sales Tax code (    -do-   )
+Consignee Code         2       56 - 57   Consignee Ref. (    -do-   )
+Order Type             1       58 - 58   Enter 'Y' For Annual Indent Order. 
+Record Type            1       59 - 60   Should be 'HR' Always.
+
+
+
+			       -o0o-
+

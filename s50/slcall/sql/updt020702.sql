@@ -1,0 +1,1 @@
+alter table min.df_slcall add(folow_up_dt date);

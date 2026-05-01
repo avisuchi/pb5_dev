@@ -1,0 +1,21 @@
+df_gnb_custtype, 
+df_gnb_jobtype, 
+df_gnb_vehitype, 
+df_gnb_mech, 
+df_gnb_role, 
+df_gnb_req_stat, 
+df_gnb_canc_reason
+df_gnb_labr_hrs
+tr_gnb_rjob_... ( 7 tables )
+
+new windows:
+
+w_df_gnb_modelgrp_1
+
+
+min const:
+
+auto_estimate_labour_hours
+defa_service_tax
+
+fa_post: service_tax_amt

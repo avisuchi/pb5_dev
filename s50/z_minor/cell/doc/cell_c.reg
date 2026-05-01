@@ -1,0 +1,21 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\Software\ODBC\ODBCINST.INI\ODBC DRIVERS]
+"Adaptive Server Anywhere 6.0"="Installed"
+
+[HKEY_LOCAL_MACHINE\Software\ODBC\ODBCINST.INI\Adaptive Server Anywhere 6.0]
+"Driver"="c:\\minisoft\\bin\\dbodbc6.dll"
+"Setup"="c:\\minisoft\\bin\\dbodbc6.dll"
+
+[HKEY_CURRENT_USER\Software\ODBC\ODBC.INI\ODBC DATA SOURCES]
+"cell"="Adaptive Server Anywhere 6.0"
+
+[HKEY_CURRENT_USER\Software\ODBC\ODBC.INI\cell]
+"Autostop"="yes"
+"Databasefile"="c:\\minisoft\\data\\cell_jmi.db"
+"Driver"="c:\\minisoft\\bin\\dbodbc6.dll"
+"Start"="c:\\minisoft\\bin\\rteng6"
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\Currentversion\App paths\cell.exe]
+@="c:\\minisoft\\prog\\cell.exe"
+"path"="c:\\minisoft\\prog;c:\\minisoft\\bin"

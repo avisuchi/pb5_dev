@@ -1,0 +1,28 @@
+GST No  to fill at stax column of company master
+gst state info to fill at itax column of company master
+
+min constant  bill_adj_per for gst %
+
+alter table min.tr_purch add(gst_amt		numeric(10,2) );
+alter table min.tr_purch_detl add(cgst_rate		numeric(10,2) ,	
+											igst_rate		numeric(10,2) ,
+											sgst_rate		numeric(10,2) ,
+											cgst_amt			numeric(10,2) ,
+											igst_amt			numeric(10,2) ,
+											sgst_amt			numeric(10,2) );
+	
+
+update  min.tr_purch 
+set gst_amt = 0 
+where gst_amt is null;
+
+update  min.tr_purch_detl 
+set igst_rate = 0,
+sgst_rate = 0,
+cgst_rate = 0, 
+igst_amt = 0,
+sgst_amt = 0,
+cgst_amt = 0
+where sgst_rate is null
+  ;
+	commit ;

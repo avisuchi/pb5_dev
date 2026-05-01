@@ -1,0 +1,1 @@
+alter table min.tr_job add(cust_state varchar(50),gst_no varchar(50),place_of_supply varchar(100));

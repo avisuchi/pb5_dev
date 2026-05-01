@@ -1,0 +1,1 @@
+alter table min.df_doc add(doc_for varchar(10));

@@ -1,0 +1,1 @@
+*** savhdr.txt is to be kept in c:\hmsd\ for paradigm ***

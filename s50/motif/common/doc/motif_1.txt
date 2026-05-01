@@ -1,0 +1,116 @@
+Entry:
+======
+
+Code No, varies with style, color, size, & S/Order
+
+Master Processes
+
+S/Order entry
+	master link along with batch 
+	multiple style
+	one customer 
+	multiple invoices
+	rates will vary style+color wise
+	labels are unique to a sales order (code no.)
+		
+Batch entry (One batch at a time)
+	lots ?
+	batch may be independant of order/ or may have upto one order
+	give facility to add colors	
+	could be introduced at any stage
+
+P/Order entry
+	S/Order reference
+	? net rate to be specified (after discounts/taxes etc)
+
+RI entry
+	select batch 
+	select order 
+	multiple styles
+	give facility to add colors
+	rates, vary with style and process
+	rejection, 
+	alteration, with process, (issue of rejected stock), full reject
+	alteration billable
+	negative stock warning (process + style + color + size) 
+		(batch wise / order wise / style wise) ?
+	active date range setting
+	bale nos. narrative
+	process loss/gain in weight
+	inter-dept transfer , linkable thru a ref-no 	
+	matl supplied and chargeable to party ( no rates here )
+	rejections detail, narrative & party name, & date
+	xfer from stock of another order / style ?	
+	r/m received directly by party (?)
+	change of item in the process
+
+	from:		pty, process, item, qty, rej/alt/normal
+	to:		pty, process, item, qty, rej/alt/normal
+
+	S/Challan 
+		multiple batch (lot nos ?)
+		container no.
+	
+	P/Challan
+		? P/O compulsory ? & why ?
+		! Sales Order reference
+		! net rate to be specified (after discounts/taxes etc)
+		! no. of F/G items to be specified (with margin %)
+
+S/Invoice 
+	multiple challan
+	branch xfer d/notes
+
+Pty Payment C/Note
+	actuals 
+	alterations 
+	
+Pty Debit Notes 
+	for rejections, matl supplied, excess issues
+	rates to be specified here
+	excess issues to be specified, if any
+
+Process Input
+	Estimate of Required Raw Materials for a style
+	Process Input should also have such processes as 
+		are executed before the style is formed
+
+
+
+=====================================================================
+Reports:
+========
+	
+Reports should be based on Order No + Batch No, where relevant
+
+1.	Challan Print
+2.	Receipt Slip
+3.	Issue Slip 
+4.	Order Status
+5.	Receipt Register
+6.	Item Ledger
+7.	Stock Stmt 
+8.	Stock Stmt with party wise break up, ( with margins consideration )
+8.	Order Status 
+	(options : R/M, WIP, F/G, Shipped, Pending, all) 
+9.	Cost Analysis 
+	(colorwise/combined)
+	R/M 		Cost of Actuals		Estimated 			Variance
+10.Raw Material Indent/Status
+11.Pay Sheet
+12.Sales Reports ...
+13.Pending P/O
+14.Rejections list 
+
+Documentation:
+==============
+
+.	Sizes in a style are not insertable as 
+		size_ix is not stored in the transaction tables
+		we assume that slno is permanant
+
+
+
+
+
+*

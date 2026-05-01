@@ -1,0 +1,20 @@
+STEPS
+-----
+1. Enter window names
+2. Run &&&_mindba.sql
+3. Set Password for <prefix>
+4. Now Extract new prog
+5. give rights to min	
+6. create users
+7. grant objects
+8. setup user rights
+9. enter in package with newly created users
+
+
+
+
+w_min_pwd_from_menu		Password For User Rights
+w_df_rights_1				User Rights
+w_user_mnt					User Maintenance
+w_grant_objects			Grant Objects
+w_menu_up_1					Menu Update

@@ -1,0 +1,36 @@
+CELLSHOP
+========
+
+Some Key features
+-----------------
+
+#.	Purchase Details 
+	with Provision Of entering IMEI No. of hansets received. Integrated with financial a/c i.e as soon as entry is made in this module it's effect made in a/c also.
+
+	
+#.	Invoice Details 
+	with Provision Of entering IMEI No. of hansets issued. Integrated with financial a/c i.e as soon as entry is made in this module it's effect made in a/c also.
+
+
+#.	Challan Details ( Approval Sale / Return )	
+	Sale can be made on approval/return basis i.e option of returning the handsets with Provision Of entering IMEI No. of hansets issued/receipt. In this only stock is effected without effecting the financial a/c .
+
+
+#.	Credit Note Details / Debit Note Details 
+	with Provision Of entering IMEI No. of hansets received/issued. Integrated with financial a/c i.e as soon as entry is made in this module it's effect made in a/c also.
+
+
+#.	Special Reports
+
+	IMEI Nos In Stock
+	for identifying diffenent IMEI Nos in stock
+
+	IMEI Nos Query
+	for complete history of a pareticular IMEI No 
+
+	Stock Stmt With Approval Sale
+	for taking efffect of approval sale in stock in hand i.e. physical stock lying in godown
+
+	Challan (Approval Sale) Register	
+
+	Challan (Approval Return) Register	

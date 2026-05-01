@@ -1,0 +1,11 @@
+Refreshing of drop down when data is not retrieved .
+Problem :- It shows a ix value.
+
+Solution :-
+
+1.	Use a computed object which shows the redspected no of the ix.
+2.	Use a flag as a computed column .
+	Initially the value of the flag is set to 0.
+	Checking is made to see that whether the ix is null or there is 	some value , then nothing , else ,  cheking is made that 	whether it is a new entry , ix is set to null
+	else flag vaue is set to 1.
+3.	For the ix, it is made visible only when the flag is 0.

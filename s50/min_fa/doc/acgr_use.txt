@@ -1,0 +1,26 @@
+close:
+sqlca.of_rollback( )
+
+open:
+uo_acgr.of_set_accept_ac( true ) (For Single A/c accepting)
+uo_acgr.of_initial_retrieve( 0 )
+
+m_retrieve_arg_vals:
+if id_session_id = 0 then id_session_id = uf_nextval( ) 
+
+//If we make an assumption that: 
+//		No window saves rows in d$_acgr_range with session_id = 0,
+//		then we need not do uf_nextval( )
+
+sqlca.of_rollback( )
+uo_acgr.of_get_range( id_session_id, false )
+
+datawindow :
+retrieval argument : arg_session_id (decimal)
+
+select statement:
+(For Non-Structured report)
+	from	...,
+			vd$_acgr_range 
+   where min.tr_fa_detl.ac_ix = acgr_range.ac_ix and
+			acgr_range.session_id = :arg_session_id and

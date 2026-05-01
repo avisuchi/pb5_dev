@@ -1,0 +1,112 @@
+Return-Path: <deb@andhrapaper.com>
+Delivered-To: sminni.giascl01@kolkata.vsnl.net.in
+Received: from mailcal (mailcal.vsnl.net.in [202.54.9.14])
+	by kolkata.vsnl.net.in (Postfix) with ESMTP id CF73E197D0F
+	for <sminni@giascl01.vsnl.net.in>; Thu,  6 Feb 2003 12:24:47 +0530 (IST)
+Received: from mailhost05.vsnl.net (localhost [127.0.0.1])
+	by mailcal (Postfix) with ESMTP id E51747B9A4
+	for <sminni@giascl01.vsnl.net.in>; Thu,  6 Feb 2003 12:24:32 +0530 (GMT)
+Received: from ([202.54.1.73]) by mailcal.vsnl.net.in
+	(InterScan E-Mail VirusWall Unix); Thu, 06 Feb 2003 12:24:33 +0530 (GMT)
+Received: from andhrapaper.com (avmx1.vsnl.com [202.54.1.75])
+	by mailhost05.vsnl.net (Postfix) with ESMTP id BC3631D3686
+	for <sminni@vsnl.com>; Thu,  6 Feb 2003 12:22:48 +0530 (IST)
+Received: from ([203.196.150.12]) by avmx1.vsnl.com
+	(InterScan E-Mail VirusWall Unix); Thu, 06 Feb 2003 12:22:48 +0530 (IST)
+Received: from 80 ([61.1.178.206]) by andhrapaper.com ; Thu, 06 Feb 2003 12:30:39 +0600
+Message-ID: <000701c2cdac$5ddc8fc0$3c000050@0.0.30>
+From: "D Deb" <deb@andhrapaper.com>
+To: <sminni@vsnl.com>
+Cc: <rmy_cpworks@sancharnet.in>
+Subject: Fw: CP visit Points discussed
+Date: Thu, 6 Feb 2003 12:22:05 +0530
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="Windows-1252"
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook Express 5.00.2919.6600
+X-MimeOLE: Produced By Microsoft MimeOLE V5.00.2919.6600
+X-UIDL: 3lQ"!~)`"!<h$#!~2:!!
+
+Dear Mr Sanjay
+
+Please note clarifications against points mentioned in your following mail.
+
+3. One single serial No will be reqd , as requested by user. The same can be
+incorporated in the system at the time of transferring data to CP.
+
+4. In APPM you are already sending Financial details breakup in Invoice Hdr
+record. The same procedure can be followed for CP. Contents in the Invoice
+record of CP are same as APPM.
+
+5. Not required as informed by Cal Office.
+
+6 & 7. Layout already sent to you thru mail 10 days back. If you have not
+recvd then please let us know.
+
+8. Not decided now. Will let you know later.
+
+Regards
+
+D Deb
+
+----- Original Message -----
+From: "Sanjay Minni" <sminni@vsnl.com>
+To: "D Deb" <deb@andhrapaper.com>; "Coastal Paper"
+<rmy_cpworks@sancharnet.in>
+Sent: Tuesday, February 04, 2003 6:06 PM
+Subject: CP visit Points discussed
+
+
+> Dear Mr Deb,
+>
+> Regarding CP personnel visit
+> Here are the issues discussed
+>
+> 1. Reels Nos and
+>     from bales to bales no
+>     to be maintain in inward Challan (i.e. in Quality receipt details).
+>     >>OK
+>
+> 2. All the document no should be 7 digit ( 2 digit  prefix + 5 digit
+slno.)
+>     >>OK
+>
+> 3. One single Serial no to be maintained
+>     for CST and ST Chq receipt.
+>     >> Please decide finally if this is acceptable
+>     and required - from all angles as it will involve
+>     some complex programming at our end
+>     (We maintain the two totally separately)
+>
+> 4. Invoice: detailed financial breaup
+>     of Net / Discount / Spl. Discount / Octroi / ST
+>     Incidental Charge / Cash Discount / TOT
+>     are to be posted to separate Account ledgers.
+>     >>This practice is different from APPM
+>     Please confirm and we will do it
+>
+> 5. In case of direct receipts at HO against CST sale
+>     the system of data entry and transferring / reflection
+>     at both HO / branch is to be determined
+>     >>Please advice on the procedure to be adopted
+>     for entry and correct reflection thru data transfer at
+>     both locations. Does this take place at APPM
+>
+> also:
+> 6. Realisation layout is required for data xfer
+> 7. General account layout is required for data xfer
+> 8. DrNote/CrNote is awaited
+>
+> (Only 1 & 2 is totally clear to us, rest is awaited for
+> details or confirmation)
+>
+> Regards
+> Sanjay Minni
+>
+>
+>
+>
+

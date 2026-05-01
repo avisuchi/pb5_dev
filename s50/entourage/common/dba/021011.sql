@@ -1,0 +1,1 @@
+alter table min.df_cust add(location varchar(50));

@@ -1,0 +1,16 @@
+//laundry
+
+update min.tr_chrg_col
+set min.tr_chrg_col.tax_ix = 526000394697
+where min.tr_chrg_col.tax_ix = 526000066604
+and 	min.tr_chrg_col.chrg_ix in (select ch.chrg_ix  from min.tr_chrg ch where cgpost_ix  = 526009237636);
+commit ;
+
+  
+
+//travel dek
+update min.tr_chrg_col
+set min.tr_chrg_col.tax_ix = 526000394697
+where min.tr_chrg_col.tax_ix = 526000066604
+and 	min.tr_chrg_col.chrg_ix in (select ch.chrg_ix  from min.tr_chrg ch where cgpost_ix  = 526000236348);
+commit ;

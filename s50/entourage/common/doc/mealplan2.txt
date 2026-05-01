@@ -1,0 +1,58 @@
+meal plan a/c postings 
+=============
+debits
+	1.	pos bills 
+		at time of bill raising from POS the amount covered by plan is 
+		transferred to meal plan a/c via 
+			df_cgpost_detl : xfer to meal plan row : 100 %
+		and causes that portion of the voucher to have 0 value
+
+credits 
+	1.	meal plan generation deficit posting
+		where a/c not specified in df_rmrt->mlplan_ac_ix
+	
+	2.	room charge generation 
+		when room rate includes meal plan 
+		transferred to meal plan a/c via
+			parallel unlinked entry in tr_chrg
+			using df_cgpost : meal plan xfer entry
+
+	3.	false pos bills raised via 
+			pos: buffet (kitchen:meal plan), 
+			cgpost:meal plan
+
+
+meal plan a/c postings are 'extra' income
+
+
+in contrast to this,
+	<buffet a/c> postings are actual sales
+
+<buffet a/c> postings
+============
+
+if the guest is being given buffets which cover his whole meal plan
+	the postings are:
+
+debit
+	none (as no charge types are covered by meal plan)
+
+credit	
+	1.	meal plan generation deficit posting
+		where a/c is specified in df_rmrt->mlplan_ac_ix
+	
+	2.	room charge generation  (TO BE DONE !!!)
+		when room rate includes meal plan 
+		transferred to meal plan a/c via
+			parallel unlinked entry in tr_chrg
+			using df_cgpost : meal plan xfer entry
+		where a/c is specified in df_rmrt->mlplan_ac_ix (TO BE DONE)
+	
+
+	
+
+
+	
+
+
+	

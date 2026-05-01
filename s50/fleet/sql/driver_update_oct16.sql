@@ -1,0 +1,1 @@
+alter table min.tr_driver add(dob date,guarantor varchar(100),address varchar(500),phone varchar(100),lic_no varchar(100));

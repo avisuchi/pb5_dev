@@ -1,0 +1,26 @@
+If clipping of DB is required at year end,
+This process is to be followed.
+==========================================
+On 31.Mar night BEFORE date change
+==========================================
+
+1. Room Chrg & Meal Plan Generate
+
+2. All guest bills to be settled (Bill to Company)
+	(For guests without company (cust_ix), a company 'OTHERS' to be used)
+	Enter Voucher to transfer bills to respective accounts
+
+3. Take a print out of bills for all guests
+	(possible to be done later from old DB)
+
+4. Check-Out all guests
+
+5. Date change to 01.Apr
+
+6. Occupancy Statistics Generate
+
+7. Backup the DB
+
+8. Check in all guests again 
+
+9. Old DB to be made available on one machine

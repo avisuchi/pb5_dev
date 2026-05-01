@@ -1,0 +1,35 @@
+.LOG
+
+C.F.A. : Software for Clearing & Forwarding Agents
+==================================================
+
+Entry Screens
+-------------
+.	*Template Info.
+.	*Job Details
+.	*Invoice Details
+
+Reports
+-------
+.	Bill Register
+.	Jobwise Bill Report
+.	Jobwise Expense Report
+.	Jobwise Bill & Expense Report
+.	Bill To Party Report
+.	Pending Job Report
+.	Monthly Commision Statement 
+.	Purchase Register
+.	Cash / Bank Book
+.	Ledger
+.	Journal Book
+.	Trial Balance
+.	Balance Sheet & P/L Statement
+
+
+
+NOTE :
+------
+(*) Denotes DONE
+
+
+12:33 PM 01/05/03

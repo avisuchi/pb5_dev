@@ -1,0 +1,114 @@
+cost_cd	cost_title				category	sub_category
+
+F32	Arranging Stores				FACTORY	OTHERS
+F34	Babu Basa					FACTORY	OTHERS
+F38	Blacksmiths					FACTORY	OTHERS
+F37	Bunglow Servents				FACTORY	OTHERS
+F39	Carpenters					FACTORY	OTHERS
+F35	Census						FACTORY	OTHERS
+F21	Chowkidar					FACTORY	OTHERS
+F33	Clearing Factory				FACTORY	OTHERS
+F26	Cold Weather Overhauling			FACTORY	OTHERS
+F27	Daily Rated Sirdar				FACTORY	OTHERS
+F28	Electric Lighting				FACTORY	OTHERS
+F29	Electric Lighting				FACTORY	OTHERS
+F22	Factory Building-Maintenance			FACTORY	OTHERS
+F25	Lighting Istallation				FACTORY	OTHERS
+F31	Line Sanitation					FACTORY	OTHERS
+F23	Machinery Maintenance				FACTORY	OTHERS
+F36	Painting					FACTORY	OTHERS
+F30	Sharpening CTC Roller				FACTORY	OTHERS
+F24	Workshop Maintenance				FACTORY	OTHERS
+F07	Carrying fermented mal to dryers		FACTORY	TEA MAKING
+F05	Carrying mal on fermenting racks		FACTORY	TEA MAKING
+F02	Carrying withered leaf to rotorvane/roller	FACTORY	TEA MAKING
+F10	Drying						FACTORY	TEA MAKING
+F03	Feeding leaf to rotorvane/roller		FACTORY	TEA MAKING
+F12	Grinding Dust					FACTORY	TEA MAKING
+F15	Making Chests					FACTORY	TEA MAKING
+F18	Oilman						FACTORY	TEA MAKING
+F04	Operating & Clearing CTC Machine		FACTORY	TEA MAKING
+F13	Packing						FACTORY	TEA MAKING
+F06	Racking mal on fermenting trays			FACTORY	TEA MAKING
+F14	Reprocessing					FACTORY	TEA MAKING
+F19	Rotary Shifter					FACTORY	TEA MAKING
+F11	Sorting						FACTORY	TEA MAKING
+F08	Stacking & Clearing Trays			FACTORY	TEA MAKING
+F09	Stockers					FACTORY	TEA MAKING
+F16	Sweeping Rolling Room				FACTORY	TEA MAKING
+F17	Sweeping Sorting Room				FACTORY	TEA MAKING
+F20	Trough Withering				FACTORY	TEA MAKING
+F01	Unloading/Carrying leaf on racks		FACTORY	TRANSPORTATION
+29	Bridge & Culverts				GARDEN	OTHERS
+17	Burying-prunning litters			GARDEN	OTHERS
+02	C.W.Weeding/Eradicating				GARDEN	OTHERS
+03	Cheel						GARDEN	OTHERS
+31	Cleaning boundries & jhoras			GARDEN	OTHERS
+13	Cleaning-Out/Hand-de-banjhi			GARDEN	OTHERS
+44	Cultivation					GARDEN	OTHERS
+12	Defoliation					GARDEN	OTHERS
+01	Draining Deepening/Cleaning			GARDEN	OTHERS
+22	Drainning-New					GARDEN	OTHERS
+26	Fencing						GARDEN	OTHERS
+20	Firewood-Cutting & Carrying			GARDEN	OTHERS
+19	Garden Chowkidar				GARDEN	OTHERS
+30	Garden Paniwalla				GARDEN	OTHERS
+43	Green Croping					GARDEN	OTHERS
+16	Hoeing-Fire protection				GARDEN	OTHERS
+32	Infilling					GARDEN	OTHERS
+23	Knife-Cleaning/Desnagging			GARDEN	OTHERS
+40	Levelling					GARDEN	OTHERS
+33	Lung Prunning					GARDEN	OTHERS
+28	Maintenance Sprayers				GARDEN	OTHERS
+41	Mulching					GARDEN	OTHERS
+34	Pegging						GARDEN	OTHERS
+42	Plant Carrying					GARDEN	OTHERS
+18	Plant Sanitation				GARDEN	OTHERS
+39	Planting					GARDEN	OTHERS
+24	Planting Infills				GARDEN	OTHERS
+07	Prunning-Light					GARDEN	OTHERS
+04	Rains Weeding					GARDEN	OTHERS
+35	Rehabilitation					GARDEN	OTHERS
+27	Roads-Repairs & Maintenance			GARDEN	OTHERS
+25	Shade infilling					GARDEN	OTHERS
+14	Shade maintenance				GARDEN	OTHERS
+06	Sickling					GARDEN	OTHERS
+08	Skiffing-Deep					GARDEN	OTHERS
+10	Skiffing-Light					GARDEN	OTHERS
+09	Skiffing-Medium					GARDEN	OTHERS
+37	Soil Preparation				GARDEN	OTHERS
+38	Staking & Pitting				GARDEN	OTHERS
+21	Surveyor's Helper				GARDEN	OTHERS
+05	Thully						GARDEN	OTHERS
+11	Unprund						GARDEN	OTHERS
+15	Uprooting-Dead bushes				GARDEN	OTHERS
+36	Uprooting/Cleaning				GARDEN	OTHERS
+P01	Plucking					GARDEN	PLUKING
+S01	Agro-Chemical Application			GARDEN	SPRAYING
+S04	Artificial-Application (Manuring)		GARDEN	SPRAYING
+S02	Foliar-Application				GARDEN	SPRAYING
+S03	Herbicide(Weedicide)-Application		GARDEN	SPRAYING
+S05	Organic Matter-Application			GARDEN	SPRAYING
+W01	Bunglow maintenance				WELFARE	BUNGLOW
+W02	Bunglow Survent					WELFARE	BUNGLOW
+W20	Family Planning					WELFARE	HOSPITAL
+W21	Hospital building				WELFARE	HOSPITAL
+W22	Hospital Chowkidar				WELFARE	HOSPITAL
+W19	Medical staff others				WELFARE	HOSPITAL
+W11	Carpenter & Blacksmith				WELFARE	OTHERS
+W03	Clerk House-Maintenance				WELFARE	OTHERS
+W16	Creche						WELFARE	OTHERS
+W15	Grazing ground (cowherds)			WELFARE	OTHERS
+W13	Handling stores (other than Accountable)	WELFARE	OTHERS
+W05	Labour House (Kutcha)-Maintenance		WELFARE	OTHERS
+W04	Labour House (Pucca)-Maintenance		WELFARE	OTHERS
+W09	Line Sanitation					WELFARE	OTHERS
+W12	Messengers					WELFARE	OTHERS
+W18	Pay of post					WELFARE	OTHERS
+W08	Puja & Recreation				WELFARE	OTHERS
+W07	Ration distribution				WELFARE	OTHERS
+W17	School Teacher					WELFARE	OTHERS
+W14	Subsistance Allowance				WELFARE	OTHERS
+W06	Vegetable garden compound			WELFARE	OTHERS
+W10	Water Supply					WELFARE	OTHERS
+W23	Vehicle Khalasi/Driver				WELFARE	TRANSPORTATION

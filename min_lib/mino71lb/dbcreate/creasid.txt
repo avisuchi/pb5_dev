@@ -1,0 +1,26 @@
+--creasid.txt
+
+// shutdown Oracle, make sure all instances are shutdown
+// copy pwdorcl.ora to pwd<sid>.ora in orant\database 
+// delete datafiles if they overlap
+// edit LISTENER.ORA (add SID two places & db one place)
+// restart OracleTNSListener service
+// create init<sid>.ora , changing control_files & db_name 
+
+c:\>
+set oracle_sid=OR2
+oradim73 -delete -sid OR2
+oradim73 -new -sid OR2 -startmode auto -pfile c:\mm\initor2.ora
+// note: for sid ORCL pfile must be c:\orant\database\initorcl.ora , it seems, or at least in that directory
+svrmgr23
+connect internal
+startup nomount pfile=c:\mm\initor2.ora
+create database or2;
+
+// make sure that c:\orant\database should have a file 
+//	strt<sid>.cmd containing something like
+//c:\orant\bin\oradim73.exe -startup -sid <SID> -usrpwd internal -starttype srvc,inst -pfile c:\orant\database\init<sid>.ora
+
+//	(check the path of init<sid>.ora & password above)
+
+

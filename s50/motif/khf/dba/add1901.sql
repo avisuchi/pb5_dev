@@ -1,0 +1,1 @@
+alter table min.tr_inv add(permit_no varchar(20));

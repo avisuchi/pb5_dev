@@ -1,0 +1,47 @@
+Ledger header	
+ Field Name	Description
+"[a_txnid] [int]  NOT NULL ,"	Transaction Identification Number
+"[tc_code] [nvarchar] (2) NOT NULL ,"	TC No
+"[a_vocno] [nvarchar] (5) NOT NULL ,"	Vourcher No.
+"[a_vocdt] [datetime] NOT NULL ,"	Voucher Date
+"[a_gvocno] [nvarchar] (5)  ,"	Dummy Field
+"[a_duedt] [datetime] ,"	Dummy Field
+"[a_refno] [nvarchar] (10)  ,"	Dummy Field
+"[a_refdt] [datetime]  ,"	Dummy Field
+"[a_narration] [nvarchar] (200) ,"	Narration
+"[year_id] [tinyint] NOT NULL,"	Accounting year
+"[a_foxpro] [bit] NOT NULL ,"	Dummy Field
+"[last_user_modified] [nvarchar] (5)  ,"	Last user name
+"[last_date_modified] [datetime] ,"	Last userr date
+"[payee] [nvarchar] (5) ,"	Dummy Field
+"[payee_name] [nvarchar] (50) ,"	Payee
+"[drawee_bank] [nvarchar] (25) ,"	Drawn Bank
+"[place] [nvarchar] (40) ,"	Drawn Place
+"[is_int_recd] [int] ,"	Dummy Field
+"[cheque_no] [nvarchar] (20)  ,"	Cheque No.
+"[cheque_date] [datetime],"	Cheque Date.
+"[status_no] [tinyint] ,"	Dummy Field
+"[clear_date] [datetime]  ,"	Reliazation Date
+"[cleared] [bit] NOT NULL ,"	True if relized
+[cheque_returned] [bit] NOT NULL 	Dummy Field
+
+
+
+
+ TABLE [dbo].[ledgerdetails] (	
+"[a_txnid] [int] NOT NULL ,"	Transaction Identification Number
+"[a_slno] [int] NOT NULL ,"	Voucher Sl.no
+"[a_amount] [numeric](12, 2) NOT NULL ,"	Credit /Debit Amount
+"[a_debit] [bit] NOT NULL ,"	Credit /Debit Flage (0/1)
+"[a_code] [nvarchar] (4) NOT NULL ,"	Main Account Code
+"[asl_code] [nvarchar] (5)  ,"	Sub Code
+"[cst_code] [nvarchar] (3) ,"	Cost Code
+"[anl_code] [nvarchar] (1)  ,"	Analysis code
+"[cross_main] [nvarchar] (4)  ,"	Dummy Field
+"[cross_sub] [nvarchar] (5)  ,"	Dummy Field
+"[remarks] [nvarchar] (50) ,"	Ledger Narration 
+"[ledger_type] [tinyint] NOT NULL ,"	Dummy Field
+"[ref_txnid] [int] NOT NULL ,"	Dummy Field
+"[reference_no] [nvarchar] (20) ,"	Reference No
+"[reference_date] [datetime] ,"	Reference Date
+[row_type] [tinyint] NOT NULL 	Dummy Field

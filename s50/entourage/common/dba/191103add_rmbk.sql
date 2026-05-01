@@ -1,0 +1,1 @@
+alter table min.tr_rmbk_detl add (prvs_book_stat char(2));

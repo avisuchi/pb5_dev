@@ -1,0 +1,1 @@
+alter table min.tr_prog add(target_qty numeric (10,3));

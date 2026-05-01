@@ -1,0 +1,13 @@
+Enterprise Manager Database Control URL - (orcl) :
+http://gnbbt:1158/em
+
+Your database configuration files have been installed in E:\oracle\product\10.2.0 while other components selected for installation have been installed in E:\oracle\product\10.2.0\db_1.  Be cautious not to accidentally delete these configuration files.
+The iSQL*Plus URL is:
+http://gnbbt:5560/isqlplus
+
+The iSQL*Plus DBA URL is:
+http://gnbbt:5560/isqlplus/dba
+  
+ 
+
+ALTER DATABASE DATAFILE 'E:\ORACLE\PRODUCT\10.2.0\ORADATA\ORCL\USERS01.DBF' AUTOEXTEND ON MAXSIZE UNLIMITED

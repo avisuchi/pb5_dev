@@ -1,0 +1,62 @@
+12  Matches Found On "c_n1":
+
+Entry Name: c:\pb5_dev\o71\gnb\gnbrpt.pbl(d_spare_sales_reg_2.dwo)
+  Text For: d_spare_sales_reg_2.dwo
+     column=(type=number updatewhereclause=yes name=c_n1 dbname="c_n1" )
+ column=(type=number updatewhereclause=yes name=c_n2 dbname="c_n2" )
+ column=(type=number updatewhereclause=yes name=stax_amt dbname="stax_amt" )
+ retrieve="SELECT  ~"MIN~".~"TR_GNB_SPBL~".~"SPBL_DATE~",   
+         ~"MIN~".~"TR_GNB_SPBL~".~"SPBL_NO~",   
+         ~"MIN~".~"DF_AC~".~"AC_TITLE~",   
+         ~"MIN~".~"TR_GNB_SPBL~".~"TOT_SPBL_INV~",   
+         nvl(df_gnb_stax.stax_paid,'N') as stax_paid,
+   tr_gnb_spbl.tot_item_value - nvl(tr_gnb_spbl.sp_disc_amt,0) + nvl(tr_gnb_spbl.excise_amt,0) + decode( tr_gnb_spbl.hnd_method,'A', 0, nvl(tr_gnb_spbl.sp_hnd_amt,0) - nvl(tr_gnb_spbl.cash_amt,0) ) as taxable_amt,   
+         nvl( decode( nvl(df_gnb_stax.stax_paid,'N'), 'N', ~"MIN~".~"TR_GNB_SPBL~".~"STAX_AMT~", 0 ), 0 ) as stax_amt,
+         nvl( decode( nvl(df_gnb_stax.stax_paid,'N'), 'N', ~"MIN~".~"TR_GNB_SPBL~".~"SURC_AMT~", 0 ), 0) as surc_amt,  
+         decode( nvl(tr_gnb_spbl.stax_amt,0), 0, '', rtrim(decode( nvl(df_g
+       nvl( decode( nvl(df_gnb_stax.stax_paid,'N'), 'N', ~"MIN~".~"TR_GNB_SPBL~".~"STAX_AMT~", 0 ), 0 ) as c_n1,
+   0 as c_n2
+    FROM ~"MIN~".~"DF_GNB_CUST~",   
+         ~"MIN~".~"DF_AC~",   
+         ~"MIN~".~"TR_GNB_SPBL~",   
+         ~"MIN~".~"DF_GNB_STAX~"
+   WHERE ( MIN.tr_gnb_spbl.stax_ix = MIN.df_gnb_stax.stax_ix (+)) and  
+         ( ~"MIN~".~"TR_GNB_SPBL~".~"CUST_IX~" = ~"MIN~".~"DF_GNB_CUST~".~"CUST_IX~" ) and  
+         ( ~"MIN~".~"DF_GNB_CUST~".~"AC_IX~" = ~"MIN~".~"DF_AC~".~"AC_IX~"(+) ) and  
+         ( MIN.~"TR_GNB_SPBL~".~"DOC_TYPE~" in ('C','I') ) AND  
+         ( MIN.~"TR_GNB_SPBL~".~"CO_IX~" = nvl(:arg_co_ix,~"MIN~".~"TR_GNB_SPBL~".~"CO_IX~") ) AND  
+         ( MIN.~"TR_GNB_SPBL~".~"SPBL_DATE~" >= nvl(:arg_fr_date,MIN.~"TR_GNB_SPBL~".~"SPBL_DATE~") ) AND  
+         ( MIN.~"TR_GNB_SPBL~".~"SPBL_DATE~" <= nvl(:arg_to_date,MIN.~"TR_GNB_SPBL~".~"SPBL_DATE~") ) AND  
+         ( MIN.~"TR_GNB_SPBL~".~"MF_IX~" = nvl(:arg_mf_ix,MIN.~"TR_GNB_SPBL~".~"MF_IX~") )   
+ union all
+ SELEC
+    column(band=detail id=13 alignment="1" tabsequence=32766 border="0" color="0" x="6072" y="11" height="166" width="10" format="[general]"  name=c_n1 edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=14 alignment="1" tabsequence=32766 border="0" color="0" x="6104" y="11" height="166" width="10" format="[general]"  name=c_n2 edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=detail alignment="1" expression="surc_amt"border="0" color="0" x="7510" y="11" height="166" width="666" format="0.00"  name=c_surc_amt  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.fami
+    compute(band=detail alignment="1" expression="c_n1"border="0" color="0" x="6822" y="11" height="166" width="666" format="0.00"  name=c_stax_amt  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=15 alignment="1" tabsequence=32766 border="0" color="0" x="6135" y="11" height="166" width="666" format="0.00;-0.00;'';''"  name=stax_amt edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no edit.autohscroll=yes crosstab.repeat=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=detail alignment="1" expression="if( c_n1 = 0, 0, taxable_amt )"border="0" color="0" x="5145" y="11" height="166" width="718" format="0.00"  name=c_taxable_amt  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0
+    compute(band=detail alignment="1" expression="if( c_n1 = 0, 0, taxable_amt )"border="0" color="0" x="5145" y="11" height="166" width="718" format="0.00"  name=c_taxable_amt  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=detail alignment="1" expression="if (f_nvl_dec( c_n1 ,0) = 0, tot_spbl_inv, 0 )"border="0" color="0" x="4416" y="11" height="166" width="708" format="0.00"  name=c_tax_paid_amt  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=5 alignment="1" tabsequence=32766 border="0" color="0" x="3666" y="11" height="166" width="697" format="0.00"  name=tot_spbl_inv edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2
+    compute(band=detail alignment="1" expression="if (f_nvl_dec( c_n1 ,0) = 0, tot_spbl_inv, 0 )"border="0" color="0" x="4416" y="11" height="166" width="708" format="0.00"  name=c_tax_paid_amt  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=5 alignment="1" tabsequence=32766 border="0" color="0" x="3666" y="11" height="166" width="697" format="0.00"  name=tot_spbl_inv edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no edit.autohscroll=yes  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="1" expression="sum(surc_amt for group 1)"border="0" color="0" x="7510" y="167" height="166" width="666" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" f
+    compute(band=trailer.1 alignment="1" expression="sum(c_n1 for group 1)"border="0" color="0" x="6822" y="167" height="166" width="666" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="1" expression="sum(stax_amt for group 1)"border="0" color="0" x="6135" y="167" height="166" width="666" format="0.00;-0.00;'';''" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="1" expression="sum(if( c_n1 = 0, 0, taxable_amt ) for group 1)"border="0" color="0" x="5145" y="167" height="166" width="718" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" 
+    compute(band=trailer.1 alignment="1" expression="sum(if( c_n1 = 0, 0, taxable_amt ) for group 1)"border="0" color="0" x="5145" y="167" height="166" width="718" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="1" expression="sum(if (f_nvl_dec( c_n1 ,0) = 0, tot_spbl_inv, 0 ) for group 1)"border="0" color="0" x="4416" y="167" height="166" width="708" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="1" expression="sum(tot_spbl_inv for group 1)"border="0" color="0" x="3666" y="167" height="166" width="697" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1
+    compute(band=trailer.1 alignment="1" expression="sum(if (f_nvl_dec( c_n1 ,0) = 0, tot_spbl_inv, 0 ) for group 1)"border="0" color="0" x="4416" y="167" height="166" width="708" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="1" expression="sum(tot_spbl_inv for group 1)"border="0" color="0" x="3666" y="167" height="166" width="697" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="0" expression="fill('-',15)"border="0" color="0" x="4416" y="0" height="166" width="708" format="[general]" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0
+    compute(band=detail alignment="1" expression="tot_spbl_inv - c_tax_paid_amt - c_taxable_amt -  c_n1 - surc_amt"border="0" color="0" x="8197" y="11" height="166" width="666" format="0.00"  name=c_freight_amt  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="0" expression="fill('-',15)"border="0" color="0" x="8197" y="0" height="166" width="666" format="[general]" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="1" expression="sum(tot_spbl_inv - c_tax_paid_amt - c_taxable_amt -  c_n1 - surc_amt for group 1)"border="0" color="0" x="8197" y="167" height="166" width="666" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.famil
+    compute(band=trailer.1 alignment="1" expression="sum(tot_spbl_inv - c_tax_paid_amt - c_taxable_amt -  c_n1 - surc_amt for group 1)"border="0" color="0" x="8197" y="167" height="166" width="666" format="0.00" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=trailer.1 alignment="0" expression="fill('-',15)"border="0" color="0" x="8197" y="334" height="166" width="666" format="[general]" visible="1~tif (c_n2 = 0, 1, 0)"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=header[2] alignment="1" expression="fill('-',15)"border="0" color="0" x="8197" y="11" height="166" width="666" format="[general]"  font.face="Roman 17cpi" font.height="-10" font.weight="400"  font.family="1" font.pitch="1" font.charset="0" background.mode="1" back
+     columns = "stax_cd" rows = "spbl_date, doc_type, spbl_no, ac_title, tot_spbl_inv, stax_paid, taxable_amt, surc_amt, mf_title, hnd_method, c_x1, c_x2, c_n1, c_n2" values = "sum(stax_amt for crosstab)" sourcenames = "spbl_date, spbl_no, ac_title, tot_spbl_inv, stax_paid, taxable_amt, stax_amt, surc_amt, stax_cd, doc_type, mf_title, hnd_method, c_x1, c_x2, c_n1, c_n2")
+sparse(names="spbl_date") 
+ 

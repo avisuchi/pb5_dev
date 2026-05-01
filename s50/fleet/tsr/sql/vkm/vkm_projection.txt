@@ -1,0 +1,37 @@
+//LEAD DISTANCE ( ROUND TRIP )
+
+//select actual_km from min.df_route
+//where route_ix = 1 ;
+
+//NO OF TRIPS/MONTH
+
+select v.vehtype_ix,v.vehicle_ix,sum(qnty_unloaded)qty,count(*)no_of_trip,avg(qnty_unloaded)avg_qty,avg(hsd_rt),
+(select sum(isnull(pd.value,0)) from min.tr_purch p,min.tr_purch_detl pd
+where pd.purch_ix =p.purch_ix
+and p.docdt >= '2018-12-01' 
+and p.docdt <= '2018-12-31' 
+and pd.part_no is not null and trim( part_no ) <> ''
+and pd.vehicle_ix = v.vehicle_ix)tyre_purch,
+(select cast(vt.min_stat as numeric) from min.df_vehtype vt where vt.vehtype_ix =v.vehtype_ix )no_tyre,
+
+  isnull( ( select avg( rt.actual_km )
+            from  min.vtr_part_no vp,min.tr_tyre_dismount td,min.df_route rt
+            where td.part_no = vp.part_no and
+						td.min_stat = 'Y' and
+						rt.route_ix = c.route_ix and
+                  v.vehicle_ix = td."vehicle_ix" + isnull(vp.kms, 0 )),0 )tyre_km 
+
+  
+
+from min.tr_cons c,min.df_vehicle v,min.df_route r
+where c.vehicle_ix = v.vehicle_ix
+and r.route_ix = c.route_ix
+and unloading_dt >= '2018-12-01'
+and unloading_dt <= '2018-12-31'
+group by c.route_ix,v.vehtype_ix,v.vehicle_ix
+ ;
+
+
+
+
+

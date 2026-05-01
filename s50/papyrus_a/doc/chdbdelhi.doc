@@ -1,0 +1,2 @@
+add column adj_date  and particulars(50)  in tr_crnt_detl
+add column in df_co 1-> itax (50) and stax (200)

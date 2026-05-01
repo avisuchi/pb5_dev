@@ -1,0 +1,33 @@
+-- to be run on the new machine
+
+-- first, the data should be exported, and imported on the new machine
+-- data in xt_chg_log should be skipped during import by creating the table beforehand
+
+
+-- corrections to min_const on the new machine, 
+-- 1. this_site is to be changed to 8.
+-- 2. data_transfer_path (or some such constant) to be set to an appropriate value.
+
+-- note: the site ix of h/o is 3 (GNB BT Rd).
+
+delete from min.xd_xfer_tab where site_ix <> 8.
+update min.xd_xfer_tab set site_ix = 3.
+commit;
+
+delete from min.xd_xfer_tab where to_lower(xfer_table) = 'min_const' ;
+commit;
+-- this may be repeated for other system tables
+
+truncate table min.xt_xfer_ix;
+truncate table min.xt_recv_ix;
+commit;
+
+drop sequence min.seq_site;
+create sequence min.seq_site start with 7000000001;
+-- the starting value is to be set based on the new site ix
+-- I am not sure about the syntax of create sequence . pl. check in the oracle documentation in case of any prob.
+grant all on min.seq_site to min_user;
+
+--------------------------------------------------------------------------------------------------------------------------------------
+-- that should be sufficient
+-- entries should be made on both machines and a trial d/t should be done.

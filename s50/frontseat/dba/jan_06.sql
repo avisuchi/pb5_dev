@@ -1,0 +1,1 @@
+alter table min.df_gnb_stax add(ac_ix numeric(18,0) references min.df_ac( ac_ix ) );

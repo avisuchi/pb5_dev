@@ -1,0 +1,1 @@
+ALTER TABLE min.df_acyear ADD acyr_closed_yn varchar(3) NULL;

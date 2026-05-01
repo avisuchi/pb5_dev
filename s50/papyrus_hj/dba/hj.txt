@@ -1,0 +1,67 @@
+Dear sir,
+For the impemention of  Data transfering from RJY to HJ some changes 
+are made in sending text file to fulfill the requirement. 
+Please send the text file in the following data format. The fields should be 
+deliminated with pipe ("|") char.
+
+For receipt invoice entry
+-----------------------------
+      ledger_type
+       cono 
+       lrno 
+       lrdt
+       memono 
+       memodt 
+       itemcd
+       size1 
+       size2 
+       gsm
+       qty 
+       despdt 
+       stno 
+       lot_no
+       bales_from
+       bales_to 
+       no_reams_per_bale
+       transp_name 
+       net_amt       
+       party_cd 
+       ream_wt
+       ass_rate
+       ass_value
+       excise_amt
+		 cess_amt
+		 wagon_no
+		 qlty_from		 
+		 godown_cd
+		 supplier_cd
+
+
+For reel details
+-------------------
+memo_no
+memo_date
+item_code
+size_1
+size_2
+gsm
+ream_wt
+reels_slno
+gross_wt
+pkg_mat_wt
+tare_wt
+net_wt
+
+
+Note: Here in first text file five fields are added( cess_amt,wagon_no,qlty_from
+															 (godown_cd,supplier_cd)
+		Please send the data as given below
+			
+				qlty_from = RJY or HYD   ( code for Rajahmundry / Hyderabad)
+				godown_cd = HJ				 ( code for HJ Godown)
+				supplier_cd = A001		 ( code for A.P. Paper Mill)	
+
+		In second text file only ream_wt field added which is need for the sheet				
+
+Regards
+Minisoft Pvt Ltd

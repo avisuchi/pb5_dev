@@ -1,0 +1,21 @@
+1. Reels Nos and
+     from bales to bales no
+     to be maintain in inward Challan (i.e. in Quality receipt details).
+     OK -> To do
+
+ 2. All the document no should be 7 digit ( 2 digit  prefix + 5 digit
+slno.)
+     OK -> To do
+
+ 3. One single Serial no to be maintained
+     for CST and ST Chq receipt.
+     OK -> To do
+
+ 
+ 4. Realisation layout is required for data xfer
+
+ 5. General account layout is required for data xfer
+
+ Note: Both Realisation layout and general account layout are same ?
+
+ 6. DrNote/CrNote is awaited

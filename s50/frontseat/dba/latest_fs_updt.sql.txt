@@ -1,0 +1,201 @@
+alter table min.df_gnb_mf add(show_in_list char(1));
+
+//only when new 
+update min.df_gnb_mf
+set show_in_list = 'Y'
+where show_in_list is null ;
+commit ;
+
+//for effects in challan & bill printing of Challan entry module
+
+alter table min.tr_gnb_spch add
+(cust_title varchar(50),
+address varchar(200)
+);
+
+alter table min.df_gnb_chas add
+(cust_ix numeric(18,0));
+
+alter table min.df_gnb_chas add
+foreign key "cust_ix" (cust_ix)
+references min.df_gnb_cust (cust_ix);
+
+
+
+alter table min.df_gnb_cust add
+(area_ix numeric(18,0),
+ key_cust_ix numeric(18,0)
+);
+
+alter table min.df_gnb_cust add
+foreign key "key_cust_ix" (key_cust_ix)
+references min.df_gnb_key_cust (key_cust_ix)
+;
+
+alter table min.dF_gnb_cust add
+foreign key "area_ix" (area_ix)
+references min.df_gnb_area(area_ix);
+
+
+
+
+//recreating the view vdf_gnb_chas (using df_gnb_cust as customer master)
+// stopping usage of df_gnb_vcust
+
+
+drop view min.vdf_gnb_chas
+;
+
+create view min.vdf_gnb_chas as
+select
+	cs.chas_ix, 
+	cs.chas_no, 
+	cs.model_ix, 
+	cs.eng_no,
+  	cu.cust_title  as cust_title,
+  	cu.address    as address,
+	cs.reg_no,
+	cs.reg_dt,
+	pd.vhbl_ix,
+	sd.vhbl_ix as sale_vhbl_ix,
+	(if pd.vhbl_ix is null then cs.inv_no else pd.vhbl_no endif) as inv_no,
+	(if pd.vhbl_ix is null then cs.inv_dt else pd.vhbl_dt endif) as inv_dt,
+	cs.dealer,
+	cs.dealer_cd,
+	(if pd.vhbl_ix is null then cs.vhbl_co_ix else ph.co_ix endif ) as vhbl_co_ix,
+	cs.cust_type
+	from 	min.df_gnb_chas cs
+			left outer join min.vtr_gnb_v_purc_detl pd on cs.chas_ix = pd.chas_ix
+			left outer join min.vtr_gnb_v_sale_detl sd on cs.chas_ix = sd.chas_ix
+			left outer join min.df_gnb_cust cu on cs.cust_ix = cu.cust_ix
+			left outer join min.tr_gnb_v_vhbl ph on pd.vhbl_ix = ph.vhbl_ix
+;
+grant select on min.vdf_gnb_chas to min_user
+;
+
+//creating table df_gnb_vcust as view.
+
+//alter table min.tr_gnb_v_vhbl
+//delete foreign key "df_gnb_vcust";
+//
+
+drop table min.df_gnb_vcust;
+
+create view min.df_gnb_vcust as
+select
+  cu.min_uid ,   	
+  cu.min_udt,    
+  cu.min_mid ,   
+  cu.min_stat,   	
+  cu.cust_ix as vcust_ix,
+  cu.cust_cd  as vcust_cd	,
+  cu.cust_title as vcust_title	,
+  cu.address		as address,	
+  cu.area_ix as area_ix,
+  cu.ac_ix	 as ac_ix,
+  cu.key_cust_ix as key_cust_ix,
+  cu.notes as notes
+from min.df_gnb_cust cu
+
+;
+grant all on min.df_gnb_vcust to min_user
+;
+
+//Timoff Entry modules  and related windows (fs_work.pbl)
+
+drop table min.tr_timoff;
+
+create table min.tr_timoff
+( min_uid		varchar(50)  default current user,
+  min_udt		date	default current date,
+  min_mid		varchar(50),
+  min_stat		varchar(50),
+  timoff_ix		numeric(18,0)  primary key,
+  mech_ix		numeric(18,0)  
+					references min.df_gnb_mech,
+  co_ix 			numeric(18,0) 
+					references min.df_co,
+  work_date		date,
+  in_dtm 		datetime,
+  out_dtm		datetime,
+  mech_all		char(1)
+);
+
+grant all on min.tr_timoff to min_user
+; 
+
+create unique index timeoffice_record_exists on min.tr_timoff(work_date,mech_ix)
+;
+
+alter table min.tr_gnb_v_vhbl add
+foreign key "cust_ix" (vcust_ix)
+references min.df_gnb_cust (cust_ix)
+;
+
+alter table min.tr_gnb_w_wsbl add
+foreign key "cust_ix" (cust_ix)
+references min.df_gnb_cust (cust_ix)
+;
+load this window w_create_foreign_keys & run foreign_keys
+
+delete foriegn key for spbl_detl_ix of spbl
+;
+
+***********************************************************************************************
+jan 04
+
+drop table 	min.df_godown_item_loca_hdr ;
+
+create table min.df_godown_item_loca_hdr 
+(  min_uid    varchar(50)   default current user,
+  	min_udt    date          default current date,
+ 	min_mid    varchar(50),
+  	min_stat   varchar(50),
+	item_loca_hdr_ix	numeric(18,0) primary key,
+	godown_ix 		numeric(18,0) 	
+						references min.df_godown( godown_ix ) 
+	);
+
+grant all on  min.df_godown_item_loca_hdr to min_user;
+
+alter table min.df_godown_item_loca add(item_loca_hdr_ix numeric(18,0)
+													references min.df_godown_item_loca_hdr( item_loca_hdr_ix) );
+
+
+create unique index df_godown_item_loca on min.df_godown_item_loca(item_ix,godown_ix)
+; 
+
+truncate table min.df_godown_item_loca_hdr ;
+truncate table min.df_godown_item_loca ;
+
+Add the Table In publication
+
+=================================================================================================
+
+drop function min.f_get_dept;
+
+create 
+function min.f_get_dept(p_pb_ix numeric(18,0))
+	returns numeric(18,0)
+begin
+	
+	declare n_dept_ix numeric(18,0);
+
+	set n_dept_ix = null;
+	select dept_ix into n_dept_ix
+		from "MIN"."DF_PB_DEPT" 
+		where pb_ix = n_pb_ix;
+
+	return n_dept_ix;
+	
+exception
+when others then
+	set n_dept_ix = null;
+	return n_dept_ix;
+end;
+;
+grant execute on min.f_get_dept to public
+;
+
+22/04/04
+w_veh_stk_rep

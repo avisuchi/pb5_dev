@@ -1,0 +1,8 @@
+KGP pending 11.02.01
+
+1. dbchange.sql
+2. BDM site creation
+3. create triggers for DF.GNB.SRV.DUE, DF.GNB.KEY.CUST
+4. add these two tables to TablesToBeTransferred
+5. rjob_labr_ix added to tr_gnb_w_wsbl_lbdetl
+

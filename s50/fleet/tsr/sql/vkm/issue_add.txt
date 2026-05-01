@@ -1,0 +1,9 @@
+ALTER TABLE min.tr_issue add(fa_ix numeric (18,0)) 
+
+;
+
+ALTER TABLE min.tr_issue add(adj_id numeric (18,0)) ;
+ALTER TABLE min.tr_issue
+	ADD FOREIGN KEY fa_ix (fa_ix) 
+	REFERENCES min.tr_fa (fa_ix)
+;

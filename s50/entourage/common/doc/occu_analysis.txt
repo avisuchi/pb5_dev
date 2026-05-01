@@ -1,0 +1,14 @@
+Occupancy Analysis
+==================
+1. Guest Room should not be transferred after his room charges
+	have been posted
+2.	Back dated posting of room charges can cause the same errors
+
+*	His charge will be treated as a day sale
+
+*	He will be treated as a house guest for the night,
+		OR, 
+	He will add to the chargeable pax of the room 
+		to which moved (1st case only)
+
+	

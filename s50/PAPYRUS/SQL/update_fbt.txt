@@ -1,0 +1,4 @@
+update min.df_ac
+set fbt_perc = 0
+;
+commit ;

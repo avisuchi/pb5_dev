@@ -1,0 +1,1 @@
+ALTER TABLE "min"."df_inviter" ADD "defa_add" char(1);

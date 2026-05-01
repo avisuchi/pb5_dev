@@ -1,0 +1,19 @@
+Elec. Generation    	w_ti_elec_gen
+Meter Reading       	w_tr_elec_mtr_read
+Rent Register        w_rent_reg  
+Elec. Register       w_elec_reg
+Rent Generation      w_ti_rent_gen
+Premises Information w_df_co_rent_elec_1
+Rent Period Info     w_df_rent_prd_1
+Unit Information     w_df_unit_1   
+Premises grp Info		w_df_premises_grp_1
+O/s stmt					w_outst_aged_gnbtm
+Rent bill prn office w_rent_bill_prn_office
+Surcharge Print		w_surchrg_prn
+
+
+constnt entry  for rent printing
+rent_1 
+
+alter table min.ti_rent_gen add(rent_due_dt date );
+avinash

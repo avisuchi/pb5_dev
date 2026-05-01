@@ -1,0 +1,1 @@
+alter table min.df_st add(notes varchar(100));

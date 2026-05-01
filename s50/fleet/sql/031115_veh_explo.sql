@@ -1,0 +1,1 @@
+alter table min.df_vehicle modify explosive_no varchar(30);

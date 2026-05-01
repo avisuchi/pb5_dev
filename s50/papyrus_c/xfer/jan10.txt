@@ -1,0 +1,31 @@
+1. We are tested Stock Transfer data merging with your datafile
+	it is working fine.
+   Please send a data file for both stock transfer and CST Bill.
+
+2. Please send the CST debit note & Credit note data file for CST
+   Debit note credit note merging in the following format.
+
+CREATE TABLE min.xf_mkt_dn_hdr
+        (ledger_type 	varchar(10) ,
+       	 cur_yr 	integer ,
+         dn_no 		integer ,
+         dn_dt 		date ,
+         dn_type 	tinyint ,
+         srno_hdr 	numeric(8,0) ,
+         party_cd 	varchar(4) ,
+         dn_amt 	numeric(14,2) ,
+         paid_amt 	numeric(14,2) ,
+         used_excess_amt numeric(14,2) ,
+         narration 	varchar(50) );
+
+CREATE TABLE min.xf_mkt_cn_hdr
+        (ledger_type varchar(10) ,
+         cur_yr integer ,
+         cn_no integer ,
+         cn_dt date ,
+         cn_type tinyint ,
+         srno_hdr numeric(8,0) ,
+         party_cd varchar(4) ,
+         cn_amt numeric(14,2) ,
+         used_amt numeric(14,2) ,
+         narration varchar(50) );

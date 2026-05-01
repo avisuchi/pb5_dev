@@ -1,0 +1,58 @@
+Site checking / granting / ownership 
+key words: chksite / chk_site
+=============================
+
+1. objects :	mlc_01 - w_chksite_setup
+					mlc_01 - n_cst_chksite 
+
+2. appmanager : 
+	if old style: copy from fas (wherever chksite found)
+	if new style ( inherited from min_appmanager) : copy from frontseat (wherever chksite found)
+
+3. appmanager: event ue_chksiteset: return 1 (or anything)
+	this user event enables checking at application level
+
+4. n_cst_chksite : ib_disable (false by default)
+	this can be set to true to disable, 
+	this can be set at db level
+	normally, if df_site.site_seq_min, df_site.site_seq_max have not been created, 
+		or if selection from df_site fails for any other reason,
+		ib_disable is set to true automatically.
+
+5. ib_chk_site : 
+	can be set to false in any window after ancestor's open event has been called
+	to disable at window level
+
+	this can also be set at start of pfc_save
+	this is useful, for eg., if we wish to deny deletions but permit modifications
+		
+6. user rights: 
+	a)	GRANT (G) rights (window level) 
+				required by users to grant ownership of records to another site
+	b)	window w_chksite_setup, created at any level in the menu, 
+				required by users to setup target site, etc.
+
+7.	df_site
+		requires columns site_seq_min, site_seq_max
+		site_ix should correspond to min_const.this_site setting
+
+8. ownership : record level
+		the master entry's min_stat is filled with /owner:nn/ (where nn is SITE_IX )
+			when ownership is granted
+		when the record reaches the target site, that site is able to modify the record
+		till then, NO site will be able to modify the record
+			
+		default ownership
+		when no /owner:nn/ is present in min_stat,
+		ownership is determined by the record's ix value,
+		the owner site is the one in whose min/max range the ix falls
+
+		when df_site does not contain any entry for this site,
+		it's min/max range is determined from uf_nextval( ), 
+			assuming last eight digits are generated, & anything before is the site prefix
+			if nextval = 801234567, min = 800000000, max=899999999
+		
+		
+
+
+

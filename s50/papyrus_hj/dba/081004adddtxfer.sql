@@ -1,0 +1,1 @@
+alter table min.xf_mkt_inv_hdr add(zone char(1));

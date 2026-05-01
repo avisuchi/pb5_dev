@@ -1,0 +1,1 @@
+alter table min.df_mill add(mill_add varchar(500));

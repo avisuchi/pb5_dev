@@ -1,0 +1,7 @@
+Problems with blank row:
+
+1. deletion/ignoring during save
+2. should not be brought back by repeat
+3. setting programatically of any field causes saving
+4. internal rows generation
+5. saving of master without any detail ( due to ix generation )

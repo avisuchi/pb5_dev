@@ -1,0 +1,1 @@
+alter table	min.tr_act_compl	modify	compl_qnty		numeric(12,4)	;

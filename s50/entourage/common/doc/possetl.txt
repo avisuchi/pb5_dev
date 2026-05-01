@@ -1,0 +1,22 @@
+POS bills multiple mode settlement:
+
+For Non-MealPlan cases:
+=======================
+Each POS bill is raised in parts, 
+	one part for each charge type (Food/Beverages/HardDrinks/Tips)
+The parts can be combined or bifurcated for printing
+	based on Part No (in dw_bill_chrg)
+The parts can have separate modes of settlement
+	based on Hguest_ix (in dw_bill_chrg)
+
+Xf_Hguest_ix, 
+	if null, will refer to the dw_bill.hguest_ix  
+	if a non-settlement will be treated as a transfer
+	if a type settlement will be treated as a payment
+		and will also be used for Orig_Hguest_ix (in tr_chrg)
+	(it may be that dw_bill.hguest_ix is also a type settlement
+		then dw_bill_chrg.xf_hguest_ix will take effect)
+	q. what about provisional
+	q.	what about ac_ix
+	q.	what about setl_rpt
+

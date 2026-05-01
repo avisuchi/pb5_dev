@@ -1,0 +1,179 @@
+q.	how is prod qnty specified during p/o, etc
+q.	how is cutters stock to be computed
+q.	how is purchase cost linked to cost of wip issues 
+	
+		
+1. 	  df_mproc
+		mproc_cd,
+		mproc_title
+		ex_mproc_title
+	
+
+2.	 df_proc
+		mproc_ix
+		remove proc_title & proc_cd
+
+
+3.	 tr_po
+			po_ix		
+			acyear_ix
+		co_ix
+		po_no
+		po_dt
+		pty_ref_no
+		pty_dt
+		pty_ix
+		ord_ix ( references tr_ord (sales order))
+		dely_prd			varchar
+		particulars
+		comp_yn				
+		
+3.1  tr_po_detl
+			po_ix
+			po_detl_ix
+			slno
+		base_ix
+		color_ix
+			tot_qnty
+			tot_amt
+			sizes
+		qnty * 15
+		net_rt * 15
+
+4.	 tr_ord
+			ord_ix		
+			acyear_ix
+		co_ix
+		ord_no
+		ord_dt
+		pty_ref_no
+		pty_dt
+		pty_ix
+		dely_prd			varchar
+		particulars
+		comp_yn				
+		
+4.1  tr_ord_detl
+			ord_ix
+			ord_detl_ix
+			slno
+		base_ix
+		color_ix
+			tot_qnty
+			tot_amt
+			sizes
+		qnty * 15
+		net_rt * 15
+
+5.	 tr_batch
+			batch_ix
+			acyear_ix
+		co_ix
+		batch_no
+		batch_dt
+		ord_ix				not null
+		base_ix
+		dely_prd			varchar
+		particulars
+		comp_yn
+
+5.1 tr_batch_detl
+			batch_ix
+			batch_detl_ix
+		slno
+		color_ix
+		tot_qnty
+		sizes
+		qnty * 15
+	
+
+6.	tr_chal 
+			chal_ix		
+			acyear_ix
+		co_ix
+		chal_no
+		chal_dt
+		item_type  // R, F
+		rec_iss    // Rec, Iss, Xfer
+		doc_type   // Purchase, WIP, Sale
+		po_ix
+
+		
+//	note: 	stock may be xferred from one style/batch to another
+//		in this case two entries are to be made, one Rec and one Iss
+//		using a dummy party, the two entries are to be related via ref_chal_ix
+
+
+		from_proc_ix
+		from_pty_ix
+		from_status	(rej/alt/normal)
+		ref_chal_ix
+
+		to_proc_ix
+		to_pty_ix
+		to_status	(rej/alt/normal)
+
+		defect_pty_ix
+		defect_dt
+		defect_remarks
+		
+
+	
+6.1 tr_itrn
+			chal_ix
+			itrn_ix
+			itrn_no
+			itrn_dt
+			proc_ix
+			ex_proc		Y/N		
+			pty_ix
+			status	(rej/alt/normal)
+			ref_itrn_ix
+ 
+6.2 tr_itrn_detl
+			chal_ix
+			itrn_ix 
+			itrn_detl_ix
+			row_type = I (internal)
+			rec_iss	 R/I
+			status	(rej/alt/normal)
+
+		base_ix		// if this is F, fg_base_ix = base_ix
+		color_ix	// if this is F, fg_color_ix = color_ix
+		batch_detl_ix	// if this is F, fg_batch_detl_ix = batch_detl_ix
+
+		fg_base_ix		
+		fg_color_ix
+		fg_batch_detl_ix
+
+		container_no
+		lot_no
+		qnty * 15
+		net_rt * 15
+			cum_rt * 15
+		tot_qnty
+		max_size
+		pty_chgbl	// this may have to be set to null in Internal rows sometimes
+
+
+		
+				
+6.3 tr_chal_prod // only used for Purchase/WIP documents
+		fg_batch_detl_ix
+	qnty * 15		
+
+
+7.	tr_invc
+		...
+
+8.	tr_dnote
+		...
+
+9.	tr_cnote
+		...
+			
+
+
+
+
+

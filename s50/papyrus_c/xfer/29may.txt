@@ -1,0 +1,17 @@
+Dear Mr. Chandrasekhar
+ 
+Please Don't send the CST & ST Data File in which
+ 
+ledger_type is null. In Ledger type please transfer
+
+the first two charecter of stno i.e '4F' for Stock transfer
+
+to calcutta & '4B' for CST Sale. Because ours merging setup
+
+made accoring this.
+ 
+please get back to us as soon as possible .
+ 
+Regards
+ 
+Upendra

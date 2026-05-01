@@ -1,0 +1,59 @@
+Oracle new site setup
+===============
+
+# Export data from HO
+
+# Set up PO7/O73 on the new machine
+
+# Run creadb3.sql
+
+# create table min.xt_chg_log & its' indexes ( from min_xf\xfertab.sql)
+
+# import data
+
+# check if views, & triggers have been made 
+
+# note down the sequence value 
+	select min.seq_site.nextval from dual ; 
+	call it NXVAL
+
+# load program , create shortcuts, etc
+
+# drop sequence min.seq_site
+
+# decide on a site_ix for the new site (= x , say)
+
+# create sequence min.seq_site start with y000000001 ( where y = x - 1 )
+
+# grant all on min.seq_site to min_user;
+
+# insert into min.df_site 
+	(site_ix, site_title, site_cd, site_seq_min, site_seq_max)
+	values
+	( x, 'site name', 'SITECD', y000000001 , x000000000 );
+
+# update min.min_const 
+	set const_value = 'x'
+	where const_name = 'this_site';
+
+# truncate table xt_xfer_ix;
+  truncate table xt_recv_ix;
+  truncate table xt_failed_sql_log; 
+  truncate table xt_chg_log;
+  truncate table xt_recv_session;
+  truncate table xt_xfer_log;
+
+# carefully update xd_xfer_tab
+	delete rows for all but one site
+	update xd_xfer_tab,
+	set site_ix = HO_SITE_IX
+
+# insert into min.xt_xfer_ix ( site_ix , seq_currval )
+		values ( HO_SITE_IX, y000000001 );
+
+# at the HO execute creasite.sql 
+	(with suitable corrections to site_ix,cd,title 
+		& NXVAL used for xt_xfer_ix->seq_currval )
+
+# then D/T should be tested both ways, making some dummy entries
+

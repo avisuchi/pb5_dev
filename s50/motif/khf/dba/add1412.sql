@@ -1,0 +1,1 @@
+alter table min.tr_chal_sale add(narr varchar(500));

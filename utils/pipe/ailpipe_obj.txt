@@ -1,0 +1,46 @@
+01	Co.Group	p_02a_df_co_group
+02	Company	p_03_df_co
+03	Ac.Group	p_01_df_acsl_gr
+04	Ac.G	p_02_df_ac_group
+05	Ac.Year	p_04_df_acyear
+06	Ac.Catg	p_05a_df_ac_categ
+07	Ac.Entry	p_05_df_ac		
+08	Acgr	p_07_df_acgr
+09	Ac grp exp	p_08_df_acgroup_exp
+10	Cost	p_09_df_cost	
+11	Pb	p_13_df_pb
+12	Godown	p_11_df_godown
+13	item	p_12_df_item
+14	Fa post	p_10_df_fa_post
+15	Codept	p_14_df_py_codept
+16	Emp	p_15_df_py_emp
+17	Leave	p_16_df_py_leave
+18	Pay Prd	p_17_df_py_prd
+19	Menu	p_18_menu
+20	Itld	p_19_ti_itld
+21	Rent/Ele Co	p_20_df_co_rent_elec
+22	Unit	p_21_df_unit
+23	Meter Read	p_22_df_elec_mtr
+24	Rent Period	p_23_df_rent_prd
+25	Mtr Reading	p_24_tr_elec_mtr_read
+26	Equipment	p_30d_df_equip
+27	Fa	p_31_tr_fa
+28	Fa Detl	p_32_tr_fa_detl
+29	Fa item	p_33_tr_fa_item
+30	Rent Gen	p_34_ti_rent_gen
+31	Ele Gen	p_35_ti_elec_gen
+32	Ele Gen Detl	p_36_ti_elec_gen_detl
+33	Attendance	p_37_tr_py_att	
+34	Advance	p_37a_ti_py_adv
+35	Advance Adj	p_37b_ti_py_advadj
+36	Payroll gen	p_38_ti_py_pay
+37	Paysum	p_39_ti_py_paysum
+38	Paysumco	p_39a_ti_py_paysum_co
+39	Issue	p_40_tr_issue
+40	Issue Detl	p_41_tr_issue_detl
+41	Purch	p_42_tr_purch
+42	Purch detl	p_42_tr_purch_detl
+43	Wkg	p_46_tr_wkg
+44	Wkg Detl	p_47_tr_wkg_detl
+45	Rcpt	p_48_tr_rcpt
+46	Rcpt Detl	p_49_tr_rcpt_detl

@@ -1,0 +1,1 @@
+alter table min.df_py_prd add (fa_dt date);

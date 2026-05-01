@@ -1,0 +1,1 @@
+alter table min.tr_hguest_tabk add(exp_net_amt numeric (12,2));

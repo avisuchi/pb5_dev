@@ -1,0 +1,11 @@
+The queries raised by the IFB Agro Industry Ltd. are as follows:
+
+1.  Whether the report can be printed page wise?
+2.  Is there a way to export the report?
+3.  Is there a way to modify the depreciation amount that has already been genarated?
+4.  Can any addition be made to the asset that has already been added?
+5.  What is extra no. of days?
+6.   How the asset disposal entry can be made?
+7.   what is the way to enter the depreciation of an old asset whose depreciation calculation is done manually?
+8.   Is all the details of that asset need to be deleted for deleting the asset?
+9.   Can depreciation genaration (for I.T)can be done by using the same asset group?

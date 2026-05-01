@@ -1,0 +1,86 @@
+.LOG
+
+
+Travel : Software For Vehicle Reservation System
+================================================
+
+
+Data Entry
+----------
+
+	Master Entry
+	------------
+	w_df_veh_ty_1
+	w_df_veh_1
+	w_df_city_1
+	w_df_agent_1
+	w_df_route_1
+	w_df_rate_1
+	w_df_inex_1
+	w_df_doc_1
+
+
+	Transaction Entry
+	-----------------
+	w_tr_trip_1
+	w_tr_tkt_1
+	w_tr_tkt_canc_1
+	w_tr_fa_trv_1
+	w_tr_fapost_gen_tkt_1
+	w_tr_fapost_gen_tkt_canc_1
+
+
+Listings
+--------
+	w_agent_list
+	w_city_list
+	w_rate_list
+	w_route_list
+	w_veh_list
+	w_veh_ty_list
+	w_psn_list
+	.	Trip List	
+
+
+
+Reports
+-------
+	w_ac_cb_abbr_trv
+	w_ac_cb_trv
+	w_ac_ledger_abbr_trv
+	w_ac_ledger_trv
+	w_ac_trial_trv
+	w_pb_jrnl_trv
+	w_doc_renewal
+	w_doc_renewal_smry	
+
+	w_daily_tkt_bkg
+	w_daily_tkt_canc
+
+	.	Daily Collection Statement		(D/S)
+	.	Branch Income Statement			(D/S)
+	.	Agent Commision statement	
+	.	Branch Commision statement		
+
+	.	Vehicle Trip Details (Vehicle & Date wise)
+	.	Vehicle Trip Details (Date & End point wise)
+	.	Vehicle Trip Details (Date & Start point wise)
+	.	Vehicle Position Statement
+
+
+
+
+
+----
+
+1:20 PM 9/15/2003
+
+1:30 PM 9/15/2003
+
+12:12 PM 9/22/2003
+
+4:53 PM 9/26/2003
+
+10:34 AM 9/28/2003
+
+6:10 PM 9/28/2003

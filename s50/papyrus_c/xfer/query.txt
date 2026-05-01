@@ -1,0 +1,16 @@
+Query for Data receiving
+
+1. Details of ledger type no
+	i.e.  '1' is for ST or CST & like other ledger type no details
+
+2. From Bales no - To Bales no
+
+   I need this no should be numeric so that I can get no of bales.
+   But you are sending it as an alpha numeric by prefixing an alphabet.
+   Can you send it as a numeric no or please confirm us how many
+   maximum character you can prefix with this no.
+
+3. Qnty
+   
+   Can you send it as Kg ( Now  it is in tons)
+

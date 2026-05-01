@@ -1,0 +1,14 @@
+new tables for d/t :
+
+df_gnb_labr_hrs
+
+new windows:
+
+w_df_gnb_modelgrp_1
+
+min const:
+
+auto_estimate_labour_hours
+defa_service_tax
+
+fa_post: service_tax_amt

@@ -1,0 +1,1 @@
+alter table min.df_cust add(banquet_cust_class varchar(50));

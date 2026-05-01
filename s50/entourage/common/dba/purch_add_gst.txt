@@ -1,0 +1,25 @@
+alter table min.tr_purch_detl add (
+			disc_per numeric (10,2),   
+         disc_amt numeric (10,2),   
+         tax_per numeric (10,2),   
+         tax_amt numeric (10,2),   
+         mrp numeric (10,2),   
+         net_rt numeric (10,2));    
+
+alter table min.tr_purch add(bill_ch char(1));
+update min.tr_purch
+set bill_ch = 'B'
+where bill_ch is null ;
+commit ;	
+
+
+update min.tr_purch_detl
+set disc_per = 0,
+         disc_amt = 0 ,
+         tax_per = 0 ,
+         tax_amt = 0 ,
+         mrp = 0 ,
+         net_rt = 0
+where disc_amt is null ;
+commit ;	
+

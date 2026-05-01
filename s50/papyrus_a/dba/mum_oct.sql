@@ -1,0 +1,1 @@
+alter table min.tr_inchal_st add (oct_stmt_no varchar(30),oct_duty numeric(13,3));

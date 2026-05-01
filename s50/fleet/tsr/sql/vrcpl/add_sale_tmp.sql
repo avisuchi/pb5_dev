@@ -1,0 +1,1 @@
+alter table min.tr_slip_temp add(transporter varchar(100)); 

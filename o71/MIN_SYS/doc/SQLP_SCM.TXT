@@ -1,0 +1,54 @@
+// IF no row THEN discontinue, this also happens on the select statement
+IF row = 0 THEN Return
+
+// Get the info for unique key column(s) on the datawindow
+CHOOSE CASE buffer
+
+  CASE Delete!
+
+    // Delete Statement
+
+  CASE ELSE
+
+    IF sqltype = PreviewInsert! THEN
+
+      // Insert Statement
+
+    ELSE
+
+      // Update Statement
+
+    END IF 
+
+END CHOOSE
+
+// Do not check for a Return code of 0 here since the procedures return a code
+// of 100 when they execute properly and have no result sets. -1 always
+// indicates that there was an error.
+IF SQLCA.SqlCode = -1 THEN
+	string ls_error
+	ls_error = "Error during " + ls_msg + "~r~n~r~n"
+	ls_error = ls_error + "Transaction Error Code : " + String ( SQLCA.SqlCode) 	+ "~r~n"
+	ls_error = ls_error + "Database Error Code    : " + String ( SQLCA.SqldbCode)	+ "~r~n"
+	ls_error = ls_error + "DBMS                   : " + SQLCA.DBMS						+ "~r~n"
+	ls_error = ls_error + "Database               : " + SQLCA.DataBase					+ "~r~n"
+	ls_error = ls_error + "User ID                : " + SQLCA.UserId					+ "~r~n"
+	ls_error = ls_error + "DBParm                 : " + SQLCA.dbParm					+ "~r~n"
+	ls_error = ls_error + "Login ID               : " + SQLCA.LogId						+ "~r~n"
+	ls_error = ls_error + "ServerName             : " + SQLCA.ServerName				+ "~r~n"
+	IF SQLCA.AutoCommit THEN
+		ls_error = ls_error + "AutoCommit             :True~r~n"
+	ELSE
+		ls_error = ls_error + "AutoCommit             :False~r~n"
+	END IF
+	ls_error = ls_error + "Database Error Message : " + SQLCA.SqlErrText + "~r~n"
+
+	Messagebox ( Parent.title, ls_error )
+
+// This will cause the update procedure to Return a -1
+	Return 1 
+
+END IF
+
+// Tell datawindow to NOT perform the default SQL statement
+Return 2

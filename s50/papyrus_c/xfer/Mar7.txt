@@ -1,0 +1,11 @@
+Query for the Data transfer of A/C Ledger  
+
+   For  general voucher always we are transferring the Debit & Credit  
+   amt entry in two separate details line. 
+
+   For collection how the transfer should made?
+   One single line for each entry or two detail line 
+   ( for Dr & Cr) for each entry.
+
+Please clear it
+

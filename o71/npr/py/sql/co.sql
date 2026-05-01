@@ -1,0 +1,26 @@
+CREATE TABLE MIN."DF_CO"
+       ("MIN_UID" FLOAT DEFAULT UID,
+       "MIN_UDT" DATE DEFAULT SYSDATE,
+       "MIN_MID" VARCHAR2(50),
+       "MIN_STAT" VARCHAR2(50),
+       "CO_IX" NUMBER(18,0) NOT NULL,
+       "CO_CD" CHAR(15),
+       "CO_TITLE" VARCHAR2(50) NOT NULL,
+       "ADDRESS" VARCHAR2(200),
+       "NOTES" VARCHAR2(500),
+       "ITPANO" VARCHAR2(50));
+ 
+ 
+ALTER TABLE MIN."DF_CO" ADD ( CONSTRAINT CO_IX_PK PRIMARY KEY (
+       "CO_IX"
+       ));
+ 
+CREATE UNIQUE INDEX "CO_IX_PK"
+        ON MIN."DF_CO"
+       ("CO_IX" );
+ 
+CREATE UNIQUE INDEX "COMPANY_CODE_U1"
+        ON MIN."DF_CO"
+       ("CO_CD" );
+ 
+commit work;

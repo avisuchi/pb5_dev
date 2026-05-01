@@ -1,0 +1,4 @@
+##Frontseat|M|..\images\frontseat_bg.bmp
+###PSR|W|w_min_psr_viewer|e:\min_sales\MinisoftDemo\frontseat\psr\
+###Software Preview|A|e:\min_sales\minsite\frontseat\frontseatviewer.html
+###Documentation|C|notepad.exe e:\min_sales\minsite\frontseat\frontseatviewer.html

@@ -1,0 +1,48 @@
+SELECT - sum(min.f_get_itld_value_any(:as_val_method,bd.itld_ix)) cp
+  FROM min.tr_gnb_spbl_detl bd, 
+  		 min.tr_gnb_spbl bh 
+ WHERE bd.spbl_ix = bh.spbl_ix and
+		 bd.item_ix = :ad_item_ix and
+		 bh.godown_ix = nvl(:ad_godown_ix, bh.godown_ix) and
+       bh.co_ix = nvl(:ad_co_ix, bh.co_ix) and
+		 bh.doc_type <> 'P' and
+       bh.spbl_date >= :adt_fr_date and
+       bh.spbl_date <= :adt_to_date ;
+
+SELECT         - sum(min.f_get_itld_value_any(:as_val_method ,cd.itld_ix)) cp
+     FROM      min.tr_gnb_spchbl_detl cd,   
+               min.tr_gnb_spch ch
+       WHERE   cd.spch_ix = ch.spch_ix and
+               ch.rjob_ix  is not null and
+					ch.chal_prf <> 'P' and
+					cd.item_ix = :ad_item_ix and
+					ch.godown_ix = nvl(:ad_godown_ix, ch.godown_ix) and
+               ch.co_ix = nvl(:ad_co_ix, ch.co_ix) and
+               ch.spch_date >= :adt_fr_date and
+					ch.spch_date <= :adt_to_date;
+
+select 	sum(min.f_get_itld_value_any(:as_val_method,rd.itld_ix)) cp
+	 FROM min.tr_gnb_dcn1 rh, 
+	 		min.tr_gnb_dcn1_idetl rd, 
+			min.tr_gnb_spbl sp
+   WHERE rh.spbl_ix = sp.spbl_ix and
+   	   rh.dcn1_ix = rd.dcn1_ix and
+			rd.item_ix = :ad_item_ix and
+			rh.godown_ix = nvl(:ad_godown_ix, rh.godown_ix) and
+      	rh.co_ix = nvl(:ad_co_ix, rh.co_ix) and
+        	rh.doc_dt >= :adt_fr_date and
+        	rh.doc_dt <= :adt_to_date;
+
+ select sum(min.f_get_itld_value_any(:as_val_method,rd.itld_ix)) cp
+ from   min.tr_gnb_dcn1 rh, 
+		  min.tr_gnb_dcn1_idetl rd, 
+		  min.tr_gnb_spch sp
+ where  rh.spch_ix = sp.spch_ix and
+        rh.dcn1_ix = rd.dcn1_ix and
+        sp.rjob_ix is not null and
+		  rd.item_ix = :ad_item_ix and
+		  rh.godown_ix = nvl(:ad_godown_ix, rh.godown_ix) and
+        rh.co_ix = nvl(:ad_co_ix, rh.co_ix) and
+   	  sp.chal_prf <> 'P' and
+        rh.rcv_dt >= :adt_fr_date and
+        rh.rcv_dt <= :adt_to_date;

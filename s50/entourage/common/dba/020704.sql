@@ -1,0 +1,1 @@
+alter table min.df_ac add ( from_dt			datetime );

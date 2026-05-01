@@ -1,0 +1,24 @@
+Report to be convert
+
+Sales Report						Status
+
+	 1. Sales Analysis (Tax Rate Wise)		Done
+	 2. Monthly Comparision sales stmt (Spare)	 *
+	 3. Sales Below C.P.				 *
+	 4. Monthly Sales Stmt				 *
+	 5. Back Order Summary (Sales)			done
+	 6. Back Order Stmt of Customer			done
+	 7. Back Order Stmt of Customer(Item Wise)	done
+	 8. Sales Analysis (MF. Wise)			 done
+	 9. Sales Analysis (Item Wise)			 done
+	10. Customer Consumption Report			 done
+	11. Stock Sales Analysis			 *
+	12. Co. Wise Sale Stock Received		 done (not found)
+	13. Co. Wise Closing Stock Stmt			 done (not found)
+	14. Profitibility Statement			**
+	15. Co. Wise Sale Stock Analysis		 *
+	16. Spare Sale Register				done
+	17. SPW Sales Register				done
+	18. WKS Cash Sale Register			done
+	19. WKS Sales Register				done
+

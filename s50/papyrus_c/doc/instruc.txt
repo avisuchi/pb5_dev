@@ -1,0 +1,25 @@
+Date : 08th Nov. 2001
+
+
+INSTRUCTIONS
+******************
+
+copy file DEL_ROW.SQl in folder c:\minisoft
+
+run our program as usuall and then click on Help -> Upgrade Database
+
+in LOGIN screen give User : dba & Password : sql and click on OK
+
+in UPGRADE DATABASE screen click on UPGRADE
+
+Now Select file DEL_ROW.SQl from folder c:\minisoft & Click on 'YES'
+
+Check that errors = 0
+
+
+Regards,
+
+For MINISOFT PVT LTD.
+
+Pawan Kr. Agarwal
+

@@ -1,0 +1,27 @@
+Entourage : House Position 
+==========================
+
+A problem faced with same day check-outs
+
+*	A guest who is checked-in & due to depart on the current date
+	(whether paying for this date or not)
+	will be shown in the expected departures column & his room will
+	be shown as available.
+
+	BUT,
+	A guest who is due to check-in & depart on the current date
+	(still hasn't checked-in) (same day departure)
+	will be shown in the expected arrivals column & a room will 
+	be deducted from the availability count.
+
+	Case : 1
+	rooms : 20, checkin 18, exp arv 0, exp dep 1, available 3	
+	Case : 2
+	rooms : 20, checkin 17, exp arv 1, exp dep 0, available 2
+
+	Thus, though physically, the same situation is expected for the 
+	night, the House Position will vary in the two cases.
+		
+	This is consistent with the Expected Arv.List, Expected Dep.List,
+	& the drop-down showing roomtype-wise pos. during reservation entry
+

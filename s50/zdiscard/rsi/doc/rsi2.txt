@@ -1,0 +1,84 @@
+1.	 df_mproc
+		mproc_cd,
+		mproc_title
+	
+
+2.	 df_proc
+		mproc_ix
+		remove/copy  mproc_title & mproc_cd
+
+
+3.	 tr_po
+		po_ix		
+		ref_no
+		po_dt
+		pty_ix
+		ord_ix ( references tr_ord (sales order))
+		in_use				
+		
+3.1  tr_po_detl
+		po_ix
+		po_detl_ix
+		base_ix
+		color_ix
+		qnty * 9
+		net_rt * 9
+
+
+4.  tr_ord
+		ord_ix
+		ref_no
+		ord_dt
+		pty_ix
+		in_use
+				
+4.1 tr_ord_detl
+		ord_ix
+		ord_detl_ix
+		base_ix
+		color_ix
+		qnty * 9
+		net_rt * 9
+
+5.	 tr_batch
+		batch_ix
+		batch_no
+		ord_ix
+		base_ix
+		in_use
+
+5.1 tr_batch_detl
+		batch_ix
+		batch_detl_ix
+		base_ix ( from header )
+		color_ix
+		qnty * 9
+		net_rt * 9
+	
+6.	 tr_itrn
+		chal_ix
+		ref_no
+		chal_dt
+		ord_ix
+		batch_ix
+		proc_ix
+		pty_ix
+		status	(rej/alt/normal)
+ 
+6.1 tr_itrn_detl
+		itrn_ix
+		itrn_detl_ix
+		status	(rej/alt/normal)
+		base_ix
+		color_ix
+		qnty * 9
+		net_rt * 9
+		tot_qty
+		max_size
+				
+		
+			
+
+
+
+

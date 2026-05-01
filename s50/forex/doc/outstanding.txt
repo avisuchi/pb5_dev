@@ -1,0 +1,38 @@
+Sales Outstanding 
+=================
+------------------------------------------------------------------------------------
+N.B.	This outstanding is only for Sales (thru tr_sale).
+  		Normal Fa outstanding still exists and the balances will be somewhat different
+------------------------------------------------------------------------------------
+
+
+Sales Outstanding 
+=================
+
+Fa_detl -> adj_id contains tr_sale->sale_ix
+
+tr_sale bills are mostly for Cash/Cheque, with no Party A/c, (Dr a/c is type B/C). 
+Some sale bills are to a common outstanding Party called Direct Sales (Dr a/c is type A).
+Party details are stored in tr_sale.
+
+There are many cases of BOUNCED CHEQUES.
+In such cases, we debit Direct Sales.
+it is required to show the original tr_sale bill as outstanding.
+
+We maintain sale_ix in adj_id.
+Thus, summary over adj_id INDEPENDANT OF AC_IX will yield the o/s against the bill.
+Joining with tr_sale will yield party details.
+
+In case of bounced cheque also, we post sale_ix to adj_id with the Direct Sales posting.
+This is achieved using a separate entry module, w_tr_chq_ret_1
+
+This causes one problem:
+Normally, we trim the adj_id dropdown by showing only o/s bills.
+Here, we wish to show squared bills also, as cheques received against them may BOUNCE
+So, we use a flag in tr_sale to mark a bill as active (Y by default)
+From time to time, the user runs a process 
+	to de-activate squared bills before a date of her choice.
+She may re-activate that tr_sale bill using the normal entry module. 
+
+
+ 

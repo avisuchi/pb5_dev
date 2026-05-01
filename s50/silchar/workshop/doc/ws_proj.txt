@@ -1,0 +1,72 @@
+.LOG
+
+
+WorkShop : Software For Workshop Management
+===========================================
+
+
+Data Entry
+----------
+
+	Master Entry
+	------------
+	w_df_cust_1
+	w_df_item_1
+	w_df_item_rt_1
+	w_df_labour_1
+	w_df_labour_gr_1
+	w_df_labour_rt_1
+	w_df_veh_1
+	w_df_tyre_1
+
+
+	Transaction Entry
+	-----------------
+	w_tr_job_1
+	w_tr_job_labour_1
+	w_tr_jbill_1
+	w_tr_purch_1
+	w_tr_issue_ws_1
+	w_tr_tyre_mount_1
+	w_tr_tyre_dismount_1
+	.	w_tr_fa_ws_1
+
+Listings
+--------
+	.	w_cust_list
+	.	w_item_rt_list
+	.	w_labour_list
+	.	w_labour_gr_list
+	.	w_labour_rt_list
+	.	w_veh_list
+	.	w_tyre_list
+
+
+Document
+--------
+	.	Bill Printout
+
+
+Reports
+-------
+	.	w_job_reg
+	.	w_jbill_reg
+	.	w_labour_stmt
+	.	w_repair_stmt
+	.	w_veh_tyre_hist
+	.	w_tyre_hist
+
+----
+
+
+7:23 PM 16/04/04
+
+7:53 PM 16/04/04
+
+1:35 PM 17/04/04
+
+5:03 PM 17/04/04
+
+5:44 PM 17/04/04
+
+5:55 PM 19/04/04

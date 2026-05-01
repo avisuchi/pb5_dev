@@ -1,0 +1,35 @@
+ROUTE MASTER ADD FUEL CONSUPTIOM
+FUEL RATE CHNAGE MASTER FOR EVERY DAT RATE CHNAGE
+ADVANCE TO SAVE ON EVERY DAY BASIC
+std cost on the basis of dep dt
+voucher to show trip detail after trip no with bal to pay
+
+alter table min.df_route add(fuel_ltr numeric(10,2));
+
+alter table min.df_adv add(fixed_cost numeric(10,2),
+									fuel_cost numeric(10,2));
+
+update min.df_adv set fixed_cost = 0 ,fuel_cost = 0 ;
+commit;
+
+alter table min.df_adv modify fixed_cost numeric(10,2) not null;
+alter table min.df_adv modify fuel_cost numeric(10,2) not null;
+
+alter table min.df_adv add(fuel_rt numeric(10,3));
+
+update min.df_adv set fuel_rt = 0 ;
+commit;
+
+alter table min.df_adv modify fuel_rt numeric(10,3) not null;
+
+
+alter table min.df_adv add(fuel_ltr numeric(10,2));
+
+update min.df_adv set fuel_ltr = 0 ;
+commit;
+
+alter table min.df_adv modify fuel_ltr numeric(10,2) not null;
+
+alter table min.df_route modify fuel_ltr numeric(10,2)  null;
+
+w_df_adv_2

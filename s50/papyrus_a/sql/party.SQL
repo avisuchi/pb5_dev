@@ -1,0 +1,221 @@
+CREATE TABLE "min"."df_party"
+               ("min_uid" varchar(50) NOT NULL DEFAULT current user,
+              "min_mid" varchar(50)  ,
+              "min_stat" varchar(50)  ,
+              "party_ix" numeric(18,0) NOT NULL ,
+              "party_cd" varchar(15)  ,
+              "party_title" varchar(50)  ,
+              "address" varchar(100)
+       , PRIMARY KEY ("party_ix"));
+ 
+insert into "sm".pbcattbl
+       (pbt_tnam,
+        pbt_ownr,
+        pbd_fhgt,
+        pbd_fwgt,
+        pbd_fitl,
+        pbd_funl,
+        pbd_fchr,
+        pbd_fptc,
+        pbd_ffce,
+        pbh_fhgt,
+        pbh_fwgt,
+        pbh_fitl,
+        pbh_funl,
+        pbh_fchr,
+        pbh_fptc,
+        pbh_ffce,
+        pbl_fhgt,
+        pbl_fwgt,
+        pbl_fitl,
+        pbl_funl,
+        pbl_fchr,
+        pbl_fptc,
+        pbl_ffce,
+        pbt_cmnt)
+       values
+       ('df_party',
+        'min',
+        0,
+        0,
+        'N',
+        'N',
+        0,
+        0,
+        '',
+        0,
+        0,
+        'N',
+        'N',
+        0,
+        0,
+        '',
+        0,
+        0 ,
+        'N',
+        'N',
+        0,
+        0,
+        '',
+        '');
+ 
+insert into "sm".pbcatcol
+       (pbc_tnam,
+        pbc_ownr,
+        pbc_cnam,
+        pbc_lpos,
+        pbc_hpos,
+        pbc_jtfy,
+        pbc_case,
+        pbc_hght,
+        pbc_wdth,
+        pbc_bmap)
+        values
+        ('df_party',
+       'min',
+       'min_uid',
+       0 ,
+       0,
+       0 ,
+       0 ,
+       0 ,
+       0 ,
+       'N');
+ 
+insert into "sm".pbcatcol
+       (pbc_tnam,
+        pbc_ownr,
+        pbc_cnam,
+        pbc_lpos,
+        pbc_hpos,
+        pbc_jtfy,
+        pbc_case,
+        pbc_hght,
+        pbc_wdth,
+        pbc_bmap)
+        values
+        ('df_party',
+       'min',
+       'min_mid',
+       0 ,
+       0,
+       0 ,
+       0 ,
+       0 ,
+       0 ,
+       'N');
+ 
+insert into "sm".pbcatcol
+       (pbc_tnam,
+        pbc_ownr,
+        pbc_cnam,
+        pbc_lpos,
+        pbc_hpos,
+        pbc_jtfy,
+        pbc_case,
+        pbc_hght,
+        pbc_wdth,
+        pbc_bmap)
+        values
+        ('df_party',
+       'min',
+       'min_stat',
+       0 ,
+       0,
+       0 ,
+       0 ,
+       0 ,
+       0 ,
+       'N');
+ 
+insert into "sm".pbcatcol
+       (pbc_tnam,
+        pbc_ownr,
+        pbc_cnam,
+        pbc_lpos,
+        pbc_hpos,
+        pbc_jtfy,
+        pbc_case,
+        pbc_hght,
+        pbc_wdth,
+        pbc_bmap)
+        values
+        ('df_party',
+       'min',
+       'party_ix',
+       0 ,
+       0,
+       0 ,
+       0 ,
+       0 ,
+       0 ,
+       'N');
+ 
+insert into "sm".pbcatcol
+       (pbc_tnam,
+        pbc_ownr,
+        pbc_cnam,
+        pbc_lpos,
+        pbc_hpos,
+        pbc_jtfy,
+        pbc_case,
+        pbc_hght,
+        pbc_wdth,
+        pbc_bmap)
+        values
+        ('df_party',
+       'min',
+       'party_cd',
+       0 ,
+       0,
+       0 ,
+       0 ,
+       0 ,
+       0 ,
+       'N');
+ 
+insert into "sm".pbcatcol
+       (pbc_tnam,
+        pbc_ownr,
+        pbc_cnam,
+        pbc_lpos,
+        pbc_hpos,
+        pbc_jtfy,
+        pbc_case,
+        pbc_hght,
+        pbc_wdth,
+        pbc_bmap)
+        values
+        ('df_party',
+       'min',
+       'party_title',
+       0 ,
+       0,
+       0 ,
+       0 ,
+       0 ,
+       0 ,
+       'N');
+ 
+insert into "sm".pbcatcol
+       (pbc_tnam,
+        pbc_ownr,
+        pbc_cnam,
+        pbc_lpos,
+        pbc_hpos,
+        pbc_jtfy,
+        pbc_case,
+        pbc_hght,
+        pbc_wdth,
+        pbc_bmap)
+        values
+        ('df_party',
+       'min',
+       'address',
+       0 ,
+       0,
+       0 ,
+       0 ,
+       0 ,
+       0 ,
+       'N');
